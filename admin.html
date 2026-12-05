@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f4e3d">
+<title>메뉴 관리 · 일단, 커피 떡이염</title>
+<style>
+  :root{
+    --green:#1f4e3d; --green-deep:#173d2f; --green-soft:#e8efe9;
+    --cream:#faf7f2; --line:#e5ded1; --text:#2c2a26; --muted:#857e72; --accent:#b4863f;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--cream);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:14px;line-height:1.5;
+    padding-bottom:calc(150px + env(safe-area-inset-bottom));
+  }
+  header{
+    background:linear-gradient(160deg,var(--green),var(--green-deep));color:#fff;
+    padding:18px 16px 16px;border-radius:0 0 18px 18px;
+  }
+  header .tag{font-size:11px;letter-spacing:.14em;color:#c9dccf;font-weight:700}
+  header h1{margin:6px 0 4px;font-size:19px;font-weight:800;letter-spacing:-.3px}
+  header p{margin:0;font-size:12.5px;color:#d6e4da}
+  header a{color:#f4efe6}
+
+  .wrap{max-width:900px;margin:0 auto;padding:14px 14px 0}
+  .hint-box{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:11px 13px;font-size:12.5px;color:#5d574c;line-height:1.6;margin-bottom:12px;
+  }
+  .hint-box b{color:var(--green-deep)}
+  .hint-box ol{margin:6px 0 0;padding-left:18px}
+  .hint-box li{margin:2px 0}
+
+  .cat-block{margin-bottom:16px}
+  .cat-head{
+    display:flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:800;color:var(--green-deep);
+    margin:0 2px 7px;
+  }
+  .cat-head .n{font-size:11.5px;font-weight:600;color:var(--muted)}
+
+  .row{
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:10px 11px;margin-bottom:8px;
+  }
+  .row.off{background:#fbf9f4;border-style:dashed}
+  .row-top{display:flex;gap:8px;align-items:center}
+  .row-top .nm{flex:1;min-width:0}
+  .row input[type=text],.row input[type=number],.row select{
+    width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;
+    padding:8px 9px;font-size:13.5px;font-family:inherit;color:var(--text);outline:none;
+  }
+  .row input:focus,.row select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,78,61,.08)}
+  .row input.name-in{font-weight:700}
+  .row input[type=number]{text-align:right}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  @media(min-width:680px){.grid3{grid-template-columns:1.3fr 1fr 1fr}}
+  .fl{font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:3px}
+  .sw{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    background:var(--green-soft);border:1px solid #cfe0d4;border-radius:999px;
+    padding:5px 10px;font-size:12px;font-weight:700;color:var(--green-deep);cursor:pointer;
+    user-select:none;white-space:nowrap;
+  }
+  .sw input{position:absolute;opacity:0;width:0;height:0}
+  .sw .knob{width:26px;height:15px;border-radius:99px;background:#c3d3c7;position:relative;transition:.15s}
+  .sw .knob::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:.15s}
+  .sw input:checked + .knob{background:var(--green)}
+  .sw input:checked + .knob::after{transform:translateX(11px)}
+  .sw .lab-off{display:none}
+  .sw input:not(:checked) ~ .lab-on{display:none}
+  .sw input:not(:checked) ~ .lab-off{display:inline}
+  .del{
+    flex:0 0 auto;border:1px solid #eddad5;background:#fdf4f2;color:#b4553f;
+    border-radius:8px;width:34px;height:34px;font-size:15px;line-height:1;cursor:pointer;
+  }
+  .del:active{background:#f7e5e0}
+  .row-foot{display:flex;gap:8px;margin-top:8px;align-items:center}
+  .row-foot .note-in{flex:1}
+  .price-flag{font-size:11px;color:#b4553f;font-weight:700;margin-top:4px;display:none}
+  .price-flag.show{display:block}
+
+  .addbtn{
+    width:100%;border:1.5px dashed #bfd1c4;background:#f4f8f5;color:var(--green-deep);
+    border-radius:12px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;
+  }
+  .addbtn:active{background:#eaf2ec}
+
+  details.jsonbox{margin-top:16px}
+  details.jsonbox summary{
+    cursor:pointer;font-size:12.5px;font-weight:700;color:var(--green-deep);
+    padding:8px 2px;
+  }
+  details.jsonbox pre{
+    background:#20281f;color:#dfe9df;font-size:11.5px;line-height:1.55;
+    padding:12px;border-radius:12px;overflow:auto;max-height:340px;
+    white-space:pre;margin:0;
+  }
+
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(250,247,242,.97);border-top:1px solid var(--line);
+    padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 20px rgba(44,42,38,.06);
+  }
+  .bar-inner{max-width:900px;margin:0 auto;display:grid;gap:8px}
+  @media(min-width:620px){.bar-inner{grid-template-columns:1fr 1fr}}
+  .b{
+    border:none;border-radius:12px;padding:13px 12px;font-size:14px;font-weight:800;
+    cursor:pointer;font-family:inherit;letter-spacing:-.2px;
+  }
+  .b1{background:var(--green);color:#fff}
+  .b1:active{background:var(--green-deep)}
+  .b2{background:#fff;color:var(--green-deep);border:1.5px solid #cfdbd3}
+  .bar .msg{font-size:11.5px;color:var(--muted);text-align:center}
+  .dirty{color:#b4553f;font-weight:700}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);background:rgba(23,61,47,.96);color:#fff;
+    font-size:13px;font-weight:600;padding:11px 16px;border-radius:12px;
+    max-width:calc(100% - 40px);text-align:center;opacity:0;pointer-events:none;
+    transition:.2s;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .errpage{padding:40px 16px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">ILDAN, COFFEE · ADMIN</div>
+  <h1>메뉴 · 가격 관리</h1>
+  <p>고친 뒤 아래에서 <b>menu.json</b>을 복사하거나 내려받아 주세요.</p>
+</header>
+
+<div class="wrap">
+  <div class="hint-box" id="hintBox">
+    <b>쓰는 법</b>
+    <ol>
+      <li>가격·이름을 고치고 <b>판매중</b> 스위치로 품절(숨김)을 정합니다.</li>
+      <li><b>[menu.json 복사]</b> 또는 <b>[menu.json 내려받기]</b>를 누릅니다.</li>
+      <li>복사한 내용을 비서에게 보내주시면 바로 반영해 드립니다.
+        (GitHub <code>ildan-coffee-order</code> 저장소의 <code>menu.json</code>에 직접 올리셔도 됩니다.)</li>
+    </ol>
+  </div>
+
+  <div id="list">
+    <p class="errpage">메뉴를 불러오는 중입니다…</p>
+  </div>
+
+  <button class="addbtn" id="addBtn" type="button">＋ 새 메뉴 추가</button>
+
+  <details class="jsonbox">
+    <summary>menu.json 미리보기</summary>
+    <pre id="jsonPre"></pre>
+  </details>
+</div>
+
+<div class="bar">
+  <div class="bar-inner">
+    <button class="b b1" id="copyBtn" type="button">수정된 menu.json 복사</button>
+    <button class="b b2" id="dlBtn" type="button">menu.json 다운로드</button>
+    <div class="msg" id="stateMsg">불러오는 중…</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var data = { updated_at: '', shipping: { free_threshold: 50000, fee: 3000, notice: '' }, items: [] };
+  var dirty = false;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  };
+  var won = function(n){ return Number(n||0).toLocaleString('ko-KR'); };
+
+  function toast(msg){
+    var el = $('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+  function markDirty(v){
+    dirty = (v === undefined) ? true : v;
+    $('stateMsg').innerHTML = dirty
+      ? '아직 저장되지 않았습니다 — 아래 버튼으로 menu.json을 꺼내 주세요'
+      : 'menu.json과 같습니다';
+    $('stateMsg').classList.toggle('dirty', dirty);
+  }
+
+  function load(){
+    fetch('menu.json?v=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){
+        if(Array.isArray(d)){ data = { updated_at:'', shipping:{free_threshold:50000, fee:3000, notice:''}, items:d }; }
+        else{
+          data.items = Array.isArray(d.items) ? d.items : [];
+          data.updated_at = d.updated_at || '';
+          data.shipping = d.shipping || { free_threshold:50000, fee:3000, notice:'' };
+        }
+        data.items.forEach(function(it, i){
+          if(!it.id) it.id = 'item-' + (i+1);
+          if(typeof it.price !== 'number') it.price = Number(it.price) || 0;
+          if(it.original_price === '' || it.original_price === undefined) it.original_price = null;
+          if(it.available === undefined) it.available = true;
+        });
+        markDirty(false);
+        render();
+      })
+      .catch(function(err){
+        $('list').innerHTML = '<p class="errpage">menu.json을 불러오지 못했습니다.<br><span style="font-size:12px">(' + esc(err.message||err) + ')</span></p>';
+      });
+  }
+
+  function cats(){
+    var seen = {}, out = [];
+    data.items.forEach(function(it){
+      var c = it.category || '기타';
+      if(!seen[c]){ seen[c] = true; out.push(c); }
+    });
+    return out;
+  }
+
+  function rowHTML(it, idx){
+    var p = Number(it.price)||0;
+    var op = (it.original_price === null || it.original_price === undefined) ? '' : it.original_price;
+    var warn = (op !== '' && Number(op) <= p);
+    var h = '<div class="row' + (it.available === false ? ' off' : '') + '" data-idx="' + idx + '">';
+    h += '<div class="row-top">';
+    h +=   '<div class="nm"><input class="name-in" type="text" data-f="name" value="' + esc(it.name||'') + '" placeholder="메뉴 이름"></div>';
+    h +=   '<label class="sw" title="판매중 / 품절(숨김)">'
+        +     '<input type="checkbox" data-f="available"' + (it.available !== false ? ' checked' : '') + '>'
+        +     '<span class="knob"></span>'
+        +     '<span class="lab-on">판매중</span><span class="lab-off">품절·숨김</span>'
+        +   '</label>';
+    h +=   '<button class="del" type="button" data-act="del" aria-label="삭제">✕</button>';
+    h += '</div>';
+
+    h += '<div class="grid3">';
+    h +=   '<div><span class="fl">분류</span><select data-f="category">' + catOptions(it.category) + '</select></div>';
+    h +=   '<div><span class="fl">용량 · 단위</span><input type="text" data-f="unit" value="' + esc(it.unit||'') + '" placeholder="예: 8봉입"></div>';
+    h += '</div>';
+
+    h += '<div class="grid2">';
+    h +=   '<div><span class="fl">판매가 (원)</span><input type="number" inputmode="numeric" min="0" step="10" data-f="price" value="' + (p||'') + '" placeholder="0"></div>';
+    h +=   '<div><span class="fl">소비자가 (원, 없으면 비움)</span><input type="number" inputmode="numeric" min="0" step="10" data-f="original_price" value="' + esc(op) + '" placeholder="비움"></div>';
+    h += '</div>';
+    h += '<div class="price-flag' + (warn ? ' show' : '') + '">소비자가가 판매가보다 낮습니다. 숫자를 확인해 주세요.</div>';
+
+    h += '<div class="row-foot">';
+    h +=   '<input class="note-in" type="text" data-f="note" value="' + esc(it.note||'') + '" placeholder="짧은 안내 (예: 실온 해동 후 드세요)">';
+    h += '</div>';
+
+    h += '</div>';
+    return h;
+  }
+
+  function catOptions(cur){
+    var list = cats();
+    if(cur && list.indexOf(cur) === -1) list.push(cur);
+    if(!list.length) list = ['설기·인절미·전통떡','찹쌀떡·빙고','간식·기타'];
+    var h = '';
+    if(cur && list.indexOf(cur) === -1) h += '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>';
+    list.forEach(function(c){
+      h += '<option value="' + esc(c) + '"' + (c === cur ? ' selected' : '') + '>' + esc(c) + '</option>';
+    });
+    return h;
+  }
+
+  function render(){
+    var groups = {};
+    data.items.forEach(function(it, i){
+      var c = it.category || '기타';
+      (groups[c] = groups[c] || []).push({ it: it, i: i });
+    });
+    var h = '';
+    var keys = cats();
+    keys.forEach(function(c){
+      var arr = groups[c] || [];
+      var off = arr.filter(function(o){ return o.it.available === false; }).length;
+      h += '<section class="cat-block">';
+      h += '<div class="cat-head">' + esc(c) + ' <span class="n">' + arr.length + '개' + (off ? ' · 숨김 ' + off : '') + '</span></div>';
+      arr.forEach(function(o){ h += rowHTML(o.it, o.i); });
+      h += '</section>';
+    });
+    if(!data.items.length){
+      h = '<p class="errpage">메뉴가 없습니다. 아래 [＋ 새 메뉴 추가]로 만들어 주세요.</p>';
+    }
+    $('list').innerHTML = h;
+    $('jsonPre').textContent = JSON.stringify(outJSON(), null, 2);
+  }
+
+  function outJSON(){
+    var items = data.items.map(function(it){
+      var o = {
+        id: it.id,
+        category: it.category || '',
+        name: (it.name||'').trim(),
+        unit: (it.unit||'').trim(),
+        price: Number(it.price)||0,
+        original_price: (it.original_price === null || it.original_price === undefined || it.original_price === '')
+          ? null : Number(it.original_price),
+        available: it.available !== false,
+        note: (it.note||'').trim()
+      };
+      return o;
+    });
+    return {
+      updated_at: data.updated_at || '',
+      shipping: data.shipping || { free_threshold:50000, fee:3000, notice:'' },
+      items: items
+    };
+  }
+
+  /* --- edits --- */
+  $('list').addEventListener('input', function(e){
+    var el = e.target;
+    var f = el.getAttribute && el.getAttribute('data-f');
+    if(!f) return;
+    var idx = Number(el.closest('.row').getAttribute('data-idx'));
+    var it = data.items[idx];
+    if(!it) return;
+    if(f === 'price' || f === 'original_price'){
+      it[f] = (el.value === '') ? (f === 'original_price' ? null : 0) : Number(el.value);
+      var row = el.closest('.row');
+      var opEl = row.querySelector('[data-f="original_price"]');
+      var pEl = row.querySelector('[data-f="price"]');
+      var flag = row.querySelector('.price-flag');
+      var opv = opEl.value === '' ? null : Number(opEl.value);
+      var warn = (opv !== null && opv <= (Number(pEl.value)||0));
+      if(flag) flag.classList.toggle('show', warn);
+    }else if(f === 'available'){
+      it.available = el.checked;
+      el.closest('.row').classList.toggle('off', !el.checked);
+    }else{
+      it[f] = el.value;
+    }
+    markDirty(true);
+    $('jsonPre').textContent = JSON.stringify(outJSON(), null, 2);
+  });
+
+  $('list').addEventListener('change', function(e){
+    var el = e.target;
+    if(el.getAttribute && el.getAttribute('data-f') === 'category'){
+      var idx = Number(el.closest('.row').getAttribute('data-idx'));
+      data.items[idx].category = el.value;
+      markDirty(true);
+      render();
+    }
+    if(el.getAttribute && el.getAttribute('data-f') === 'available'){
+      render();
+    }
+  });
+
+  $('list').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-act="del"]');
+    if(!btn) return;
+    var idx = Number(btn.closest('.row').getAttribute('data-idx'));
+    var it = data.items[idx];
+    if(!it) return;
+    if(!confirm('"' + (it.name||'이 메뉴') + '"를 목록에서 삭제할까요?\n(아래에서 복사/다운로드한 뒤에 실제로 반영됩니다)')) return;
+    data.items.splice(idx, 1);
+    markDirty(true);
+    render();
+    toast('삭제했습니다 — 아래 버튼으로 menu.json을 꺼내 주세요');
+  });
+
+  $('addBtn').addEventListener('click', function(){
+    var id = 'new-' + Date.now().toString(36);
+    var curCat = cats()[0] || '설기·인절미·전통떡';
+    data.items.push({
+      id: id, category: curCat, name: '', unit: '', price: 0,
+      original_price: null, available: true, note: ''
+    });
+    markDirty(true);
+    render();
+    var rows = document.querySelectorAll('.row');
+    var last = rows[rows.length - 1];
+    if(last){
+      last.scrollIntoView({block:'center', behavior:'smooth'});
+      var nm = last.querySelector('[data-f="name"]');
+      if(nm) setTimeout(function(){ nm.focus(); }, 260);
+    }
+  });
+
+  /* --- export --- */
+  function jsonText(){ return JSON.stringify(outJSON(), null, 2) + '\n'; }
+
+  $('copyBtn').addEventListener('click', function(){
+    var text = jsonText();
+    var done = function(){
+      toast('복사되었습니다! 비서에게 보내주시면 menu.json에 반영됩니다');
+      markDirty(false);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ legacy(text, done); });
+    }else legacy(text, done);
+  });
+
+  function legacy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok=false; try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(ok) done(); else toast('복사에 실패했습니다. 미리보기를 길게 눌러 직접 복사해 주세요');
+  }
+
+  $('dlBtn').addEventListener('click', function(){
+    var blob = new Blob([jsonText()], {type:'application/json;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'menu.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    toast('menu.json 파일을 내려받았습니다');
+    markDirty(false);
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

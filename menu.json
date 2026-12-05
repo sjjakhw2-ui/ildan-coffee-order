@@ -1,0 +1,250 @@
+{
+  "updated_at": "2026-12-06",
+  "shipping": {
+    "free_threshold": 50000,
+    "fee": 3000,
+    "notice": "5만 원 이상 무료배송 · 미만 시 배송비 3,000원"
+  },
+  "items": [
+    {
+      "id": "injeolmi-kong",
+      "category": "설기·인절미·전통떡",
+      "name": "콩고물 인절미 · 흑임자 인절미",
+      "unit": "1봉 200g (2종 중 선택)",
+      "price": 4980,
+      "original_price": 8400,
+      "available": true,
+      "note": "냉동 보관 · 드시기 전 실온에서 10분쯤 해동"
+    },
+    {
+      "id": "milk-seolgi",
+      "category": "설기·인절미·전통떡",
+      "name": "진짜 우유설기",
+      "unit": "8봉입",
+      "price": 6000,
+      "original_price": 7900,
+      "available": true,
+      "note": "행사중 · 해동 후 당일 드세요"
+    },
+    {
+      "id": "honey-seolgi",
+      "category": "설기·인절미·전통떡",
+      "name": "우유 꿀설기",
+      "unit": "8봉입",
+      "price": 6000,
+      "original_price": 7800,
+      "available": true,
+      "note": "해동 후 당일 드세요"
+    },
+    {
+      "id": "rainbow-seolgi",
+      "category": "설기·인절미·전통떡",
+      "name": "무지개설기",
+      "unit": "8봉입 (1봉당 약 898원)",
+      "price": 6980,
+      "original_price": 8400,
+      "available": true,
+      "note": "아이들 간식으로 좋습니다"
+    },
+    {
+      "id": "mosit-ojengi",
+      "category": "설기·인절미·전통떡",
+      "name": "모싯잎 오쟁이떡",
+      "unit": "10봉입",
+      "price": 8900,
+      "original_price": 12700,
+      "available": true,
+      "note": "찜기에 3분쯤 데우면 더 쫄깃합니다"
+    },
+    {
+      "id": "gun-goguma-tteok",
+      "category": "설기·인절미·전통떡",
+      "name": "군고구마떡",
+      "unit": "10봉입 (1봉당 약 870원)",
+      "price": 8700,
+      "original_price": 13200,
+      "available": true,
+      "note": "전자레인지에 20초 데우면 향이 살아납니다"
+    },
+    {
+      "id": "salkasutera-hobak",
+      "category": "설기·인절미·전통떡",
+      "name": "쌀카스테라 호박인절미",
+      "unit": "10봉입 (1봉당 약 1,080원)",
+      "price": 10800,
+      "original_price": 16800,
+      "available": true,
+      "note": "해동 후 그대로 드세요"
+    },
+    {
+      "id": "yeongyang-chaltteok",
+      "category": "설기·인절미·전통떡",
+      "name": "영양찰떡",
+      "unit": "10봉입 (1봉당 약 1,080원)",
+      "price": 10800,
+      "original_price": 16800,
+      "available": true,
+      "note": "해동 후 그대로 드세요"
+    },
+    {
+      "id": "white-garaetteok",
+      "category": "설기·인절미·전통떡",
+      "name": "우리쌀 흰가래떡",
+      "unit": "10봉입 (1봉당 약 780원)",
+      "price": 7800,
+      "original_price": 13700,
+      "available": true,
+      "note": "떡국·떡볶이용으로도 좋습니다"
+    },
+    {
+      "id": "jeju-omegi",
+      "category": "설기·인절미·전통떡",
+      "name": "제주오메기떡",
+      "unit": "8봉입",
+      "price": 10000,
+      "original_price": 13500,
+      "available": true,
+      "note": "냉동 보관 · 실온 해동 후 드세요"
+    },
+    {
+      "id": "baram-tteok",
+      "category": "설기·인절미·전통떡",
+      "name": "바람떡",
+      "unit": "500g (팥앙금)",
+      "price": 4900,
+      "original_price": 9500,
+      "available": true,
+      "note": "해동 후 당일 드세요"
+    },
+    {
+      "id": "jjolgit-jeolpyeon",
+      "category": "설기·인절미·전통떡",
+      "name": "쫄깃 절편",
+      "unit": "500g",
+      "price": 4900,
+      "original_price": 7000,
+      "available": true,
+      "note": "해동 후 바로 드세요"
+    },
+    {
+      "id": "bangul-tteok",
+      "category": "설기·인절미·전통떡",
+      "name": "한 입 방울떡",
+      "unit": "500g",
+      "price": 4900,
+      "original_price": null,
+      "available": true,
+      "note": "떡국·간식용 · 끓는 물에 데워 드세요"
+    },
+    {
+      "id": "dungji-gamja",
+      "category": "설기·인절미·전통떡",
+      "name": "둥지 감자떡",
+      "unit": "1kg 1팩",
+      "price": 6200,
+      "original_price": 7000,
+      "available": true,
+      "note": "끓는 물에 2~3분 삶아 드세요"
+    },
+    {
+      "id": "almond-chapssal",
+      "category": "찹쌀떡·빙고",
+      "name": "아몬드찹쌀떡",
+      "unit": "8봉입 (1봉당 약 1,112원)",
+      "price": 8900,
+      "original_price": null,
+      "available": true,
+      "note": "냉동 보관 · 실온 해동 후 드세요"
+    },
+    {
+      "id": "low-sugar-chapssal",
+      "category": "찹쌀떡·빙고",
+      "name": "저당 찹쌀떡",
+      "unit": "10봉입",
+      "price": 4900,
+      "original_price": null,
+      "available": true,
+      "note": "해동 후 당일 드세요"
+    },
+    {
+      "id": "greek-yogurt-tteok",
+      "category": "찹쌀떡·빙고",
+      "name": "그릭 요거떡",
+      "unit": "8봉입 (1봉당 약 1,225원)",
+      "price": 9800,
+      "original_price": 14800,
+      "available": true,
+      "note": "살짝 얼어 있을 때가 맛있습니다"
+    },
+    {
+      "id": "binggo-strawberry",
+      "category": "찹쌀떡·빙고",
+      "name": "찹쌀빙고 딸기 앤 초코",
+      "unit": "2종 8봉입",
+      "price": 9400,
+      "original_price": 12900,
+      "available": true,
+      "note": "살짝 얼어 있을 때가 맛있습니다"
+    },
+    {
+      "id": "binggo-melon",
+      "category": "찹쌀떡·빙고",
+      "name": "찹쌀빙고 메론 앤 바나나",
+      "unit": "2종 8봉입",
+      "price": 9400,
+      "original_price": 12400,
+      "available": true,
+      "note": "살짝 얼어 있을 때가 맛있습니다"
+    },
+    {
+      "id": "binggo-black-sesame",
+      "category": "찹쌀떡·빙고",
+      "name": "크림찹쌀빙고 흑임자 앤 콩고물",
+      "unit": "2종 8봉입",
+      "price": 9400,
+      "original_price": 12400,
+      "available": true,
+      "note": "살짝 얼어 있을 때가 맛있습니다"
+    },
+    {
+      "id": "binggo-crunchy",
+      "category": "찹쌀떡·빙고",
+      "name": "찹쌀빙고 크런치돼지",
+      "unit": "8봉입",
+      "price": 9000,
+      "original_price": 12700,
+      "available": true,
+      "note": "살짝 얼어 있을 때가 맛있습니다"
+    },
+    {
+      "id": "farm-gamja-bbang",
+      "category": "간식·기타",
+      "name": "농장 감자빵",
+      "unit": "100g × 8개입 (총 800g)",
+      "price": 20000,
+      "original_price": null,
+      "available": true,
+      "note": "에어프라이어·전자레인지로 데워 드세요"
+    },
+    {
+      "id": "tteokbokki-1965",
+      "category": "간식·기타",
+      "name": "1965 떡볶이",
+      "unit": "600g 1팩",
+      "price": 4900,
+      "original_price": 6200,
+      "available": true,
+      "note": "냉동 보관 · 끓는 물에 데워 드세요"
+    },
+    {
+      "id": "ice-matbam",
+      "category": "간식·기타",
+      "name": "아이스 맛밤",
+      "unit": "1개",
+      "price": 1600,
+      "original_price": 2800,
+      "available": true,
+      "note": "살짝 해동해 드세요"
+    }
+  ]
+}
