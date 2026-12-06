@@ -10,15 +10,26 @@ GitHub Pages로 무료 배포되며, 서버나 결제 모듈 없이 동작합니
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 손님용 주문 페이지 (메뉴·장바구니·주문서) |
-| `menu.json` | **메뉴 데이터.** 품목·가격·판매여부를 여기서만 고치면 됩니다. |
-| `admin.html` | 사장님용 메뉴·가격 편집기 (클릭만으로 수정 → menu.json 복사/다운로드) |
+| `index.html` | 손님용 주문 페이지 (메뉴 사진·장바구니·주문서) |
+| `menu.json` | **메뉴 데이터.** 품목·가격·판매여부·사진 경로를 여기서만 고치면 됩니다. |
+| `admin.html` | 사장님용 메뉴·가격·사진 편집기 (사진 올리기 → GitHub 바로 저장 / menu.json 복사·다운로드) |
+| `images/` | 메뉴 사진 24장. 파일명은 `{id}.jpg` (예: `images/injeolmi-kong.jpg`) |
 
 `index.html`은 화면을 열 때마다 `menu.json?v=날짜`를 새로 불러오므로,
 `menu.json`만 바꿔 올리면 주문 페이지에 바로 반영됩니다. (브라우저 캐시에 걸리지 않게 버전을 붙였습니다.)
 
 > 배포 브랜치: GitHub Pages가 **`gh-pages`** 브랜치를 바라보고 있습니다. `main`과 `gh-pages`는 같은 내용으로 맞춰 두었고,
 > GitHub 화면에서 `menu.json`을 직접 고칠 때는 **`gh-pages` 브랜치**에서 고쳐 주세요. (비서에게 맡기시면 둘 다 함께 갱신합니다.)
+
+## 사진 바꾸는 방법 (admin.html에서 바로)
+
+1. `admin.html` 위쪽 **⚙️ GitHub 바로 저장 설정**에 Personal Access Token(`ghp_…`, `repo` 권한)을 한 번만 넣고 **[설정 저장]**.
+   토큰은 그 브라우저(폰)에만 저장됩니다. 발급: https://github.com/settings/tokens/new
+2. 각 메뉴의 **[📷 사진 변경/올리기]** → 폰 갤러리에서 사진 선택. 자동으로 가로 800px·JPEG로 줄여 미리보기를 보여줍니다.
+3. 맨 아래 **[💾 사이트에 바로 저장하기]** → 새 사진은 `images/{id}-{시각}.jpg`로, 이어서 `menu.json`이 `gh-pages`(와 `main`)에 커밋됩니다.
+   30초~1분 뒤 주문 페이지에 반영됩니다.
+
+토큰이 없어도 예전처럼 **[menu.json 복사]**·**[내려받기]**로 꺼내 쓸 수 있습니다.
 
 ## 메뉴 고치는 방법 (둘 중 편한 쪽)
 
@@ -41,6 +52,7 @@ GitHub Pages로 무료 배포되며, 서버나 결제 모듈 없이 동작합니
     {
       "id": "injeolmi-kong",
       "category": "설기·인절미·전통떡",
+      "image": "images/injeolmi-kong.jpg",
       "name": "콩고물 인절미 · 흑임자 인절미",
       "unit": "1봉 200g (2종 중 선택)",
       "price": 4980,
@@ -54,6 +66,7 @@ GitHub Pages로 무료 배포되며, 서버나 결제 모듈 없이 동작합니
 
 - `id`: 품목 고유값(영문·숫자). 한 번 정하면 바꾸지 않는 것이 좋습니다. 장바구니 저장에 쓰입니다.
 - `category`: `설기·인절미·전통떡` / `찹쌀떡·빙고` / `간식·기타`
+- `image`: 카드 썸네일 경로(예: `images/injeolmi-kong.jpg`). 비우면 `사진 준비중` 자리표시가 나옵니다.
 - `price`: 방문 할인가(정수, 원)
 - `original_price`: 소비자가. 모르면 `null`
 - `available`: `false`이면 주문 페이지에서 숨겨집니다(품절).
