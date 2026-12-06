@@ -9,6 +9,7 @@
     {
       "id": "injeolmi-kong",
       "category": "설기·인절미·전통떡",
+      "image": "images/injeolmi-kong.jpg",
       "name": "콩고물 인절미 · 흑임자 인절미",
       "unit": "1봉 200g · 2종 중 선택",
       "price": 4980,
@@ -19,6 +20,7 @@
     {
       "id": "milk-seolgi",
       "category": "설기·인절미·전통떡",
+      "image": "images/milk-seolgi.jpg",
       "name": "진짜 우유설기",
       "unit": "8봉입",
       "price": 6000,
@@ -29,6 +31,7 @@
     {
       "id": "honey-seolgi",
       "category": "설기·인절미·전통떡",
+      "image": "images/honey-seolgi.jpg",
       "name": "우유 꿀설기",
       "unit": "8봉입",
       "price": 6000,
@@ -39,6 +42,7 @@
     {
       "id": "rainbow-seolgi",
       "category": "설기·인절미·전통떡",
+      "image": "images/rainbow-seolgi.jpg",
       "name": "무지개설기",
       "unit": "8봉입 · 1봉당 약 898원",
       "price": 6980,
@@ -49,6 +53,7 @@
     {
       "id": "mosit-ojengi",
       "category": "설기·인절미·전통떡",
+      "image": "images/mosit-ojengi.jpg",
       "name": "모싯잎 오쟁이떡",
       "unit": "10봉입",
       "price": 8900,
@@ -59,6 +64,7 @@
     {
       "id": "gun-goguma-tteok",
       "category": "설기·인절미·전통떡",
+      "image": "images/gun-goguma-tteok.jpg",
       "name": "군고구마떡",
       "unit": "10봉입 · 1봉당 약 870원",
       "price": 8700,
@@ -69,6 +75,7 @@
     {
       "id": "salkasutera-hobak",
       "category": "설기·인절미·전통떡",
+      "image": "images/salkasutera-hobak.jpg",
       "name": "쌀카스테라 호박인절미",
       "unit": "10봉입 · 1봉당 약 1,080원",
       "price": 10800,
@@ -79,6 +86,7 @@
     {
       "id": "yeongyang-chaltteok",
       "category": "설기·인절미·전통떡",
+      "image": "images/yeongyang-chaltteok.jpg",
       "name": "영양찰떡",
       "unit": "10봉입 · 1봉당 약 1,080원",
       "price": 10800,
@@ -89,6 +97,7 @@
     {
       "id": "white-garaetteok",
       "category": "설기·인절미·전통떡",
+      "image": "images/white-garaetteok.jpg",
       "name": "우리쌀 흰가래떡",
       "unit": "10봉입 · 1봉당 약 780원",
       "price": 7800,
@@ -99,6 +108,7 @@
     {
       "id": "jeju-omegi",
       "category": "설기·인절미·전통떡",
+      "image": "images/jeju-omegi.jpg",
       "name": "제주오메기떡",
       "unit": "8봉입",
       "price": 10000,
@@ -109,6 +119,7 @@
     {
       "id": "baram-tteok",
       "category": "설기·인절미·전통떡",
+      "image": "images/baram-tteok.jpg",
       "name": "바람떡",
       "unit": "500g · 팥앙금",
       "price": 4900,
@@ -119,6 +130,7 @@
     {
       "id": "jjolgit-jeolpyeon",
       "category": "설기·인절미·전통떡",
+      "image": "images/jjolgit-jeolpyeon.jpg",
       "name": "쫄깃 절편",
       "unit": "500g",
       "price": 4900,
@@ -129,6 +141,7 @@
     {
       "id": "bangul-tteok",
       "category": "설기·인절미·전통떡",
+      "image": "images/bangul-tteok.jpg",
       "name": "한 입 방울떡",
       "unit": "500g",
       "price": 4900,
@@ -139,6 +152,7 @@
     {
       "id": "dungji-gamja",
       "category": "설기·인절미·전통떡",
+      "image": "images/dungji-gamja.jpg",
       "name": "둥지 감자떡",
       "unit": "1kg 1팩",
       "price": 6200,
@@ -149,6 +163,7 @@
     {
       "id": "almond-chapssal",
       "category": "찹쌀떡·빙고",
+      "image": "images/almond-chapssal.jpg",
       "name": "아몬드찹쌀떡",
       "unit": "8봉입 · 1봉당 약 1,112원",
       "price": 8900,
@@ -159,6 +174,7 @@
     {
       "id": "low-sugar-chapssal",
       "category": "찹쌀떡·빙고",
+      "image": "images/low-sugar-chapssal.jpg",
       "name": "저당 찹쌀떡",
       "unit": "10봉입",
       "price": 4900,
@@ -169,6 +185,7 @@
     {
       "id": "greek-yogurt-tteok",
       "category": "찹쌀떡·빙고",
+      "image": "images/greek-yogurt-tteok.jpg",
       "name": "그릭 요거떡",
       "unit": "8봉입 · 1봉당 약 1,225원",
       "price": 9800,
@@ -179,6 +196,7 @@
     {
       "id": "binggo-strawberry",
       "category": "찹쌀떡·빙고",
+      "image": "images/binggo-strawberry.jpg",
       "name": "찹쌀빙고 딸기 앤 초코",
       "unit": "2종 8봉입",
       "price": 9400,
@@ -189,6 +207,7 @@
     {
       "id": "binggo-melon",
       "category": "찹쌀떡·빙고",
+      "image": "images/binggo-melon.jpg",
       "name": "찹쌀빙고 메론 앤 바나나",
       "unit": "2종 8봉입",
       "price": 9400,
@@ -199,6 +218,7 @@
     {
       "id": "binggo-black-sesame",
       "category": "찹쌀떡·빙고",
+      "image": "images/binggo-black-sesame.jpg",
       "name": "크림찹쌀빙고 흑임자 앤 콩고물",
       "unit": "2종 8봉입",
       "price": 9400,
@@ -209,6 +229,7 @@
     {
       "id": "binggo-crunchy",
       "category": "찹쌀떡·빙고",
+      "image": "images/binggo-crunchy.jpg",
       "name": "찹쌀빙고 크런치돼지",
       "unit": "8봉입",
       "price": 9000,
@@ -219,6 +240,7 @@
     {
       "id": "farm-gamja-bbang",
       "category": "간식·기타",
+      "image": "images/farm-gamja-bbang.jpg",
       "name": "농장 감자빵",
       "unit": "100g × 8개입 · 총 800g",
       "price": 20000,
@@ -229,6 +251,7 @@
     {
       "id": "tteokbokki-1965",
       "category": "간식·기타",
+      "image": "images/tteokbokki-1965.jpg",
       "name": "1965 떡볶이",
       "unit": "600g 1팩",
       "price": 4900,
@@ -239,6 +262,7 @@
     {
       "id": "ice-matbam",
       "category": "간식·기타",
+      "image": "images/ice-matbam.jpg",
       "name": "아이스 맛밤",
       "unit": "1개",
       "price": 1600,
