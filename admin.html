@@ -514,7 +514,7 @@
   function thumbHTML(it){
     var p = pending[it.id];
     var src = p ? p.url : (it.image || '');
-    var h = '<div class="rthumb"><div class="ph">사진<br>없음</div>';
+    var h = '<div class="rthumb"><div class="ph" aria-hidden="true">사진<br>없음</div>';
     if(src){
       h += '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">';
     }

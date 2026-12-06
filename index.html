@@ -528,7 +528,7 @@
     }
     var h = '<article class="card' + (q > 0 ? ' in-cart' : '') + '" data-id="' + esc(it.id) + '">';
     h += '<div class="card-main">';
-    h += '<div class="thumb"><div class="ph">사진 준비중</div>';
+    h += '<div class="thumb"><div class="ph" aria-hidden="true">사진 준비중</div>';
     if(it.image){
       h += '<img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async"'
         +  ' width="180" height="180" onerror="this.remove()">';
