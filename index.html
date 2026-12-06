@@ -379,7 +379,7 @@
     <div><span class="k">매장</span><span>경기도 양주시 삼숭로58번길 66 102호</span></div>
     <div><span class="k">문의</span><span><a href="tel:01077512517">010-7751-2517</a></span></div>
   </div>
-  <div class="ship-badge">🚚 5만 원 이상 무료배송 · 미만 시 배송비 3,000원</div>
+  <div class="ship-badge" id="shipBadge">🚚 5만 원 이상 무료배송 · 미만 시 배송비 3,000원</div>
 </header>
 
 <div class="toolbar">
@@ -506,6 +506,29 @@
 
   var $ = function(id){ return document.getElementById(id); };
   var won = function(n){ return Number(n||0).toLocaleString('ko-KR'); };
+  var wonShort = function(n){
+    n = Math.max(0, Math.round(Number(n)||0));
+    if(n >= 10000 && n % 10000 === 0) return (n / 10000) + '만 원';
+    return won(n) + '원';
+  };
+  /* 배송 조건 문구 — menu.json의 shipping 값에 맞춰 만든다 */
+  function freeLine(){
+    var free = Math.max(0, Number(FREE_THRESHOLD)||0);
+    if(free <= 0) return '전 상품 무료배송';
+    return wonShort(free) + ' 이상 무료배송';
+  }
+  function shippingText(){
+    var free = Math.max(0, Number(FREE_THRESHOLD)||0);
+    var fee = Math.max(0, Number(SHIPPING_FEE)||0);
+    if(free <= 0 || fee <= 0) return '무료배송';
+    return wonShort(free) + ' 이상 무료배송 · 미만 시 배송비 ' + won(fee) + '원';
+  }
+  function applyShippingCopy(){
+    var badge = $('shipBadge');
+    if(badge) badge.textContent = '🚚 ' + shippingText();
+    var g = $('gaugeMsg');
+    if(g && touch().qty === 0) g.textContent = freeLine();
+  }
 
   /* ---------- cart storage ---------- */
   function loadCart(){
@@ -536,9 +559,10 @@
         var items = Array.isArray(data) ? data : (data && data.items) || [];
         MENU = items.filter(function(it){ return it && it.available !== false; });
         if(data && data.shipping){
-          if(typeof data.shipping.free_threshold === 'number') FREE_THRESHOLD = data.shipping.free_threshold;
-          if(typeof data.shipping.fee === 'number') SHIPPING_FEE = data.shipping.fee;
+          if(typeof data.shipping.free_threshold === 'number') FREE_THRESHOLD = Math.max(0, data.shipping.free_threshold);
+          if(typeof data.shipping.fee === 'number') SHIPPING_FEE = Math.max(0, data.shipping.fee);
         }
+        applyShippingCopy();
         // drop cart entries that no longer exist
         var ids = {};
         MENU.forEach(function(it){ ids[it.id] = true; });
@@ -665,7 +689,10 @@
     });
     return sum;
   }
-  function shippingFee(sub){ return sub >= FREE_THRESHOLD ? 0 : (sub > 0 ? SHIPPING_FEE : 0); }
+  function shippingFee(sub){
+    if(Math.max(0, Number(FREE_THRESHOLD)||0) <= 0) return 0;   // 기준이 0원이면 항상 무료배송
+    return sub >= FREE_THRESHOLD ? 0 : (sub > 0 ? SHIPPING_FEE : 0);
+  }
   function findItem(id){
     for(var i=0;i<MENU.length;i++){ if(MENU[i].id === id) return MENU[i]; }
     return null;
@@ -680,14 +707,18 @@
     $('cartbar').classList.toggle('show', t.qty > 0);
 
     // gauge
-    var pct = Math.min(100, Math.round(sub / FREE_THRESHOLD * 100));
-    var rest = Math.max(0, FREE_THRESHOLD - sub);
+    var freeT = Math.max(0, Number(FREE_THRESHOLD)||0);
+    var pct = freeT > 0 ? Math.min(100, Math.round(sub / freeT * 100)) : 100;
+    var rest = Math.max(0, freeT - sub);
     $('gaugeFill').style.width = pct + '%';
-    $('gaugeBox').classList.toggle('done', sub >= FREE_THRESHOLD);
-    if(t.qty === 0){
-      $('gaugeMsg').textContent = '5만 원 이상 무료배송';
+    $('gaugeBox').classList.toggle('done', freeT <= 0 || sub >= freeT);
+    if(freeT <= 0){
+      $('gaugeMsg').textContent = '전 상품 무료배송';
       $('gaugeNum').textContent = '';
-    }else if(sub >= FREE_THRESHOLD){
+    }else if(t.qty === 0){
+      $('gaugeMsg').textContent = freeLine();
+      $('gaugeNum').textContent = '';
+    }else if(sub >= freeT){
       $('gaugeMsg').textContent = '무료배송 조건 달성! 🎉';
       $('gaugeNum').textContent = '';
     }else{
@@ -811,7 +842,7 @@
     });
     L.push('');
     L.push('상품 합계: ' + won(sub) + '원');
-    L.push('배송비: ' + (ship === 0 ? '무료' : won(ship) + '원') + (ship === 0 ? ' (5만 원 이상 무료배송)' : ''));
+    L.push('배송비: ' + (ship === 0 ? '무료' : won(ship) + '원') + (ship === 0 ? ' (' + freeLine() + ')' : ''));
     L.push('총 예상 금액: ' + won(total) + '원');
     L.push('');
     L.push('받는 분: ' + v.name);

@@ -36,6 +36,34 @@
   .hint-box li{margin:2px 0}
   .hint-box code{background:#f3f0e8;border-radius:4px;padding:1px 4px;font-size:11.5px}
 
+  /* 🚚 배송비 설정 */
+  .ship{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:13px 14px;margin-bottom:14px;
+  }
+  .ship-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:11px}
+  .ship-head .ico{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--green-soft);
+    display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;
+  }
+  .ship-head b{display:block;font-size:13.5px;font-weight:800;color:var(--green-deep);letter-spacing:-.2px}
+  .ship-head span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .ship-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .ship-grid label{display:block;font-size:11.5px;font-weight:700;color:#57524a;margin-bottom:4px}
+  .ship-grid input{
+    width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;
+    padding:10px 11px;font-size:14px;font-family:inherit;color:var(--text);outline:none;
+    text-align:right;font-weight:700;
+  }
+  .ship-grid input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,78,61,.08)}
+  .ship-grid .sub{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .ship-prev{
+    margin-top:11px;background:#f7f4ec;border:1px solid #eae2d2;border-radius:10px;
+    padding:9px 11px;font-size:12px;color:#5d574c;line-height:1.55;
+  }
+  .ship-prev .k{display:block;font-size:10.5px;font-weight:800;color:var(--accent);letter-spacing:.02em;margin-bottom:3px}
+  .ship-prev b{color:var(--green-deep);font-weight:700}
+
   /* GitHub 저장 설정 */
   .gh{
     background:#fff;border:1px solid var(--line);border-radius:14px;
@@ -278,6 +306,32 @@
     </ol>
   </div>
 
+  <section class="ship" id="shipBox" aria-labelledby="shipTitle">
+    <div class="ship-head">
+      <span class="ico" aria-hidden="true">🚚</span>
+      <div>
+        <b id="shipTitle">배송비 설정</b>
+        <span>주문 페이지 상단 안내문과 장바구니 배송비 계산에 그대로 쓰입니다.</span>
+      </div>
+    </div>
+    <div class="ship-grid">
+      <div>
+        <label for="shipFree">무료배송 기준 금액 (원)</label>
+        <input id="shipFree" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 50000">
+        <span class="sub">이 금액 이상 담으면 배송비 0원 · 0이면 전 상품 무료</span>
+      </div>
+      <div>
+        <label for="shipFee">기본 배송비 (원)</label>
+        <input id="shipFee" type="number" inputmode="numeric" min="0" step="500" placeholder="예: 3000">
+        <span class="sub">기준보다 적게 담았을 때 붙는 배송비 · 0이면 무료</span>
+      </div>
+    </div>
+    <div class="ship-prev">
+      <span class="k">주문 페이지에 나갈 안내 문구</span>
+      <b id="shipNoticePrev">-</b>
+    </div>
+  </section>
+
   <div id="list">
     <p class="errpage">메뉴를 불러오는 중입니다…</p>
   </div>
@@ -423,6 +477,50 @@
     msg('설정을 지웠습니다');
   });
 
+  /* ---------- 🚚 배송비 설정 ---------- */
+  function shipNum(v){
+    var n = Number(v);
+    if(!isFinite(n) || n < 0) n = 0;
+    return Math.round(n);
+  }
+  function wonShort(n){
+    n = shipNum(n);
+    if(n >= 10000 && n % 10000 === 0) return (n / 10000) + '만 원';
+    return won(n) + '원';
+  }
+  /* 금액에 맞춰 주문 페이지에 나갈 안내 문구를 만든다 */
+  function shipNoticeText(free, fee){
+    free = shipNum(free); fee = shipNum(fee);
+    if(free <= 0 || fee <= 0) return '무료배송';
+    return wonShort(free) + ' 이상 무료배송 · 미만 시 배송비 ' + won(fee) + '원';
+  }
+  function fillShippingUI(){
+    if(!data.shipping || typeof data.shipping !== 'object') data.shipping = {};
+    $('shipFree').value = String(shipNum(data.shipping.free_threshold));
+    $('shipFee').value = String(shipNum(data.shipping.fee));
+    data.shipping.notice = shipNoticeText(data.shipping.free_threshold, data.shipping.fee);
+    $('shipNoticePrev').textContent = data.shipping.notice;
+  }
+  function applyShippingInput(){
+    var free = shipNum($('shipFree').value);
+    var fee = shipNum($('shipFee').value);
+    if(!data.shipping || typeof data.shipping !== 'object') data.shipping = {};
+    data.shipping.free_threshold = free;
+    data.shipping.fee = fee;
+    data.shipping.notice = shipNoticeText(free, fee);
+    $('shipNoticePrev').textContent = data.shipping.notice;
+    markDirty(true);
+    $('jsonPre').textContent = JSON.stringify(outJSON(), null, 2);
+  }
+  ['shipFree', 'shipFee'].forEach(function(id){
+    $(id).addEventListener('input', applyShippingInput);
+    $(id).addEventListener('change', function(){
+      var n = shipNum(this.value);
+      this.value = String(n);
+      applyShippingInput();
+    });
+  });
+
   /* ---------- GitHub API ---------- */
   function apiHeaders(s){
     return {
@@ -487,6 +585,15 @@
           data.updated_at = d.updated_at || '';
           data.shipping = d.shipping || { free_threshold:50000, fee:3000, notice:'' };
         }
+        var ship0 = data.shipping || {};
+        data.shipping = {
+          free_threshold: (typeof ship0.free_threshold === 'number') ? ship0.free_threshold : 50000,
+          fee: (typeof ship0.fee === 'number') ? ship0.fee : 3000,
+          notice: shipNoticeText(
+            (typeof ship0.free_threshold === 'number') ? ship0.free_threshold : 50000,
+            (typeof ship0.fee === 'number') ? ship0.fee : 3000
+          )
+        };
         data.items.forEach(function(it, i){
           if(!it.id) it.id = 'item-' + (i+1);
           if(typeof it.price !== 'number') it.price = Number(it.price) || 0;
@@ -497,6 +604,7 @@
         });
         markDirty(false);
         render();
+        fillShippingUI();
       })
       .catch(function(err){
         $('list').innerHTML = '<p class="errpage">menu.json을 불러오지 못했습니다.<br><span style="font-size:12px">(' + esc(err.message||err) + ')</span></p>';
