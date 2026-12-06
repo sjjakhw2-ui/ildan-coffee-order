@@ -289,28 +289,12 @@
       "id": "stand-silver",
       "category": "간식·기타",
       "image": "images/stand-1.jpg",
-      "detail_images": [
-        "images/stand-1.jpg",
-        "images/stand-2.jpg",
-        "images/stand-3.jpg",
-        "images/stand-4.jpg",
-        "images/stand-5.jpg",
-        "images/stand-6.jpg",
-        "images/stand-7.jpg",
-        "images/stand-8.jpg",
-        "images/stand-9.jpg"
-      ],
       "name": "2단 알루미늄 노트북 거치대 (실버)",
       "unit": "본체 + 전용 파우치",
       "price": 11000,
       "original_price": null,
       "available": true,
-      "note": "상부 9단·하부 7단 조절 · 전용 파우치 증정"
-    },
-    {
-      "id": "stand-black",
-      "category": "간식·기타",
-      "image": "images/stand-2.jpg",
+      "note": "상부 9단·하부 7단 조절 · 전용 파우치 증정",
       "detail_images": [
         "images/stand-1.jpg",
         "images/stand-2.jpg",
@@ -321,13 +305,29 @@
         "images/stand-7.jpg",
         "images/stand-8.jpg",
         "images/stand-9.jpg"
-      ],
+      ]
+    },
+    {
+      "id": "stand-black",
+      "category": "간식·기타",
+      "image": "images/stand-2.jpg",
       "name": "2단 알루미늄 노트북 거치대 (검정)",
       "unit": "본체 + 전용 파우치",
       "price": 11000,
       "original_price": null,
       "available": true,
-      "note": "상부 9단·하부 7단 조절 · 전용 파우치 증정"
+      "note": "상부 9단·하부 7단 조절 · 전용 파우치 증정",
+      "detail_images": [
+        "images/stand-1.jpg",
+        "images/stand-2.jpg",
+        "images/stand-3.jpg",
+        "images/stand-4.jpg",
+        "images/stand-5.jpg",
+        "images/stand-6.jpg",
+        "images/stand-7.jpg",
+        "images/stand-8.jpg",
+        "images/stand-9.jpg"
+      ]
     }
   ]
 }
