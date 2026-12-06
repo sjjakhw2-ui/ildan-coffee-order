@@ -10,6 +10,10 @@
       "id": "injeolmi-kong",
       "category": "설기·인절미·전통떡",
       "image": "images/injeolmi-kong.jpg",
+      "detail_images": [
+        "images/injeolmi-kong.jpg",
+        "images/injeolmi-heukimja.jpg"
+      ],
       "name": "콩고물 인절미 · 흑임자 인절미",
       "unit": "1봉 200g · 2종 중 선택",
       "price": 4980,
