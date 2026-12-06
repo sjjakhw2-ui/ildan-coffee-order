@@ -575,6 +575,13 @@
       .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
 
+  /* 사진을 교체해도 방문자 화면에 곧바로 새 사진이 뜨도록 버전표시를 붙인다 */
+  var ASSET_V = '20261206b';
+  function imgUrl(src){
+    if(!src) return '';
+    return src + (src.indexOf('?') < 0 ? '?v=' + ASSET_V : '');
+  }
+
   function visibleItems(){
     var kw = keyword.trim().toLowerCase();
     return MENU.filter(function(it){
@@ -595,7 +602,7 @@
     h += '<div class="card-main">';
     h += '<div class="thumb"><div class="ph" aria-hidden="true">사진 준비중</div>';
     if(it.image){
-      h += '<img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async"'
+      h += '<img src="' + esc(imgUrl(it.image)) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async"'
         +  ' width="180" height="180" onerror="this.remove()">';
     }
     h += '</div>';
@@ -882,7 +889,7 @@
     $('dmTitle').textContent = it.name;
     $('dmCount').textContent = it.detail_images.length + '장';
     $('dmImgs').innerHTML = it.detail_images.map(function(src, i){
-      return '<img src="' + esc(src) + '" alt="' + esc(it.name) + ' 상세 이미지 ' + (i+1) + '" loading="lazy" decoding="async">';
+      return '<img src="' + esc(imgUrl(src)) + '" alt="' + esc(it.name) + ' 상세 이미지 ' + (i+1) + '" loading="lazy" decoding="async">';
     }).join('');
     $('dmPrice').textContent = won(it.price) + '원';
     $('dmUnit').textContent = it.unit || '';
