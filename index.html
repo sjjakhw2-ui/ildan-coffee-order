@@ -91,6 +91,7 @@
     font-size:12.5px;font-weight:600;
     padding:8px 12px;border-radius:18px;
     line-height:1.45;
+    text-wrap:pretty;
   }
 
   /* 좁은 화면: 캐릭터 자리를 확보하면서 배너가 너무 길어지지 않게 살짝 조인다 */
@@ -423,7 +424,7 @@
         <div><span class="k">매장</span><span>경기도 양주시 삼숭로58번길 66 102호</span></div>
         <div><span class="k">문의</span><span><a href="tel:01077512517">010-7751-2517</a></span></div>
       </div>
-      <div class="ship-badge" id="shipBadge">🚚 5만 원 이상 무료배송 · 미만 시 배송비 3,000원</div>
+      <div class="ship-badge" id="shipBadge">🚚 5만 원 이상 무료배송&nbsp;· 미만 시 배송비 3,000원</div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <img src="images/owner-mascot.png?v=20261206g" alt="" width="440" height="443" decoding="async">
@@ -570,7 +571,7 @@
     var free = Math.max(0, Number(FREE_THRESHOLD)||0);
     var fee = Math.max(0, Number(SHIPPING_FEE)||0);
     if(free <= 0 || fee <= 0) return '무료배송';
-    return wonShort(free) + ' 이상 무료배송 · 미만 시 배송비 ' + won(fee) + '원';
+    return wonShort(free) + ' 이상 무료배송\u00a0· 미만 시 배송비 ' + won(fee) + '원';
   }
   function applyShippingCopy(){
     var badge = $('shipBadge');
