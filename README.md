@@ -13,7 +13,7 @@ GitHub Pages로 무료 배포되며, 서버나 결제 모듈 없이 동작합니
 | `index.html` | 손님용 주문 페이지 (메뉴 사진·장바구니·주문서) |
 | `menu.json` | **메뉴 데이터.** 품목·가격·판매여부·사진 경로를 여기서만 고치면 됩니다. |
 | `admin.html` | 사장님용 메뉴·가격·사진 편집기 (사진 올리기 → GitHub 바로 저장 / menu.json 복사·다운로드) |
-| `images/` | 메뉴 사진 24장. 파일명은 `{id}.jpg` (예: `images/injeolmi-kong.jpg`) |
+| `images/` | 메뉴 사진 19개 파일. 파일명은 `{id}.jpg` (예: `images/injeolmi-kong.jpg`). 스튜디오 사진이 아직 없는 6종은 `menu.json`의 `image`가 비어 있어 `사진 준비중`으로 표시됩니다. |
 
 `index.html`은 화면을 열 때마다 `menu.json?v=날짜`를 새로 불러오므로,
 `menu.json`만 바꿔 올리면 주문 페이지에 바로 반영됩니다. (브라우저 캐시에 걸리지 않게 버전을 붙였습니다.)
