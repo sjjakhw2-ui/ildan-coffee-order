@@ -10,12 +10,19 @@
       "id": "injeolmi-kong",
       "category": "설기·인절미·전통떡",
       "image": "images/injeolmi-kong.jpg",
-      "detail_images": [
-        "images/injeolmi-kong.jpg",
-        "images/injeolmi-heukimja.jpg"
-      ],
-      "name": "콩고물 인절미 · 흑임자 인절미",
-      "unit": "1봉 200g · 2종 중 선택",
+      "name": "콩고물 인절미",
+      "unit": "1봉 200g",
+      "price": 4980,
+      "original_price": 8400,
+      "available": true,
+      "note": "냉동 보관 · 드시기 전 실온에서 10분쯤 해동"
+    },
+    {
+      "id": "injeolmi-heukimja",
+      "category": "설기·인절미·전통떡",
+      "image": "images/injeolmi-heukimja.jpg",
+      "name": "흑임자 인절미",
+      "unit": "1봉 200g",
       "price": 4980,
       "original_price": 8400,
       "available": true,

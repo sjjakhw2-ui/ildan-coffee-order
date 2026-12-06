@@ -13,11 +13,11 @@ GitHub Pages로 무료 배포되며, 서버나 결제 모듈 없이 동작합니
 | `index.html` | 손님용 주문 페이지 (메뉴 사진·장바구니·주문서) |
 | `menu.json` | **메뉴 데이터.** 품목·가격·판매여부·사진 경로를 여기서만 고치면 됩니다. |
 | `admin.html` | 사장님용 메뉴·가격·사진 편집기 (사진 올리기 → GitHub 바로 저장 / menu.json 복사·다운로드) |
-| `images/` | 메뉴 사진 35개 파일. 파일명은 `{id}.jpg` (예: `images/injeolmi-kong.jpg`), 상세 전용 컷은 `{id}-detail.jpg` (예: `images/ice-matbam-detail.jpg`). 메뉴 26종 모두 카드 사진이 있고, 거치대(`stand-1~9.jpg`)처럼 상세 보기용 컷을 더 가진 품목도 있습니다. **26종 모두 사진이 채워져 `사진 준비중` 자리는 없습니다.** |
+| `images/` | 메뉴 사진 35개 파일. 파일명은 `{id}.jpg` (예: `images/injeolmi-kong.jpg`), 상세 전용 컷은 `{id}-detail.jpg` (예: `images/ice-matbam-detail.jpg`). 메뉴 27종 모두 카드 사진이 있고, 거치대(`stand-1~9.jpg`)처럼 상세 보기용 컷을 더 가진 품목도 있습니다. **27종 모두 사진이 채워져 `사진 준비중` 자리는 없습니다.** |
 
 `index.html`은 화면을 열 때마다 `menu.json?v=날짜`를 새로 불러오므로,
 `menu.json`만 바꿔 올리면 주문 페이지에 바로 반영됩니다. (브라우저 캐시에 걸리지 않게 버전을 붙였습니다.)
-사진 파일 자체를 같은 이름으로 갈아 끼울 때는 `index.html`의 `ASSET_V`(현재 `20261206d`)를 한 글자 올려 주세요.
+사진 파일 자체를 같은 이름으로 갈아 끼울 때는 `index.html`의 `ASSET_V`(현재 `20261206e`)를 한 글자 올려 주세요.
 
 > 배포 브랜치: GitHub Pages가 **`gh-pages`** 브랜치를 바라보고 있습니다. `main`과 `gh-pages`는 같은 내용으로 맞춰 두었고,
 > GitHub 화면에서 `menu.json`을 직접 고칠 때는 **`gh-pages` 브랜치**에서 고쳐 주세요. (비서에게 맡기시면 둘 다 함께 갱신합니다.)
@@ -54,8 +54,8 @@ GitHub Pages로 무료 배포되며, 서버나 결제 모듈 없이 동작합니
       "id": "injeolmi-kong",
       "category": "설기·인절미·전통떡",
       "image": "images/injeolmi-kong.jpg",
-      "name": "콩고물 인절미 · 흑임자 인절미",
-      "unit": "1봉 200g (2종 중 선택)",
+      "name": "콩고물 인절미",
+      "unit": "1봉 200g",
       "price": 4980,
       "original_price": 8400,
       "available": true,

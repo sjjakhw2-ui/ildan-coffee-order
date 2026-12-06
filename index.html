@@ -455,7 +455,7 @@
       </div>
       <div class="field" id="f-memo">
         <label for="inMemo">요청사항 <span class="opt">(선택)</span></label>
-        <input id="inMemo" type="text" placeholder="예: 문 앞에 놓아주세요 / 흑임자 인절미로 주세요">
+        <input id="inMemo" type="text" placeholder="예: 문 앞에 놓아주세요">
       </div>
     </div>
 
@@ -576,7 +576,7 @@
   }
 
   /* 사진을 교체해도 방문자 화면에 곧바로 새 사진이 뜨도록 버전표시를 붙인다 */
-  var ASSET_V = '20261206d';
+  var ASSET_V = '20261206e';
   function imgUrl(src){
     if(!src) return '';
     return src + (src.indexOf('?') < 0 ? '?v=' + ASSET_V : '');
