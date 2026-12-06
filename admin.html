@@ -493,6 +493,7 @@
           if(it.original_price === '' || it.original_price === undefined) it.original_price = null;
           if(it.available === undefined) it.available = true;
           if(typeof it.image !== 'string') it.image = '';
+          if(!Array.isArray(it.detail_images)) it.detail_images = [];
         });
         markDirty(false);
         render();
@@ -550,6 +551,9 @@
     }else if(it.image){
       h += '<span class="pf-note">' + esc(it.image.split('/').pop()) + '</span>';
     }
+    if(it.detail_images && it.detail_images.length){
+      h += '<span class="pf-note">· 상세 ' + it.detail_images.length + '장</span>';
+    }
     h += '</div>';
 
     h += '<div class="grid3">';
@@ -606,7 +610,7 @@
 
   function outJSON(){
     var items = data.items.map(function(it){
-      return {
+      var o = {
         id: it.id,
         category: it.category || '',
         image: it.image || '',
@@ -618,6 +622,10 @@
         available: it.available !== false,
         note: (it.note||'').trim()
       };
+      if(it.detail_images && it.detail_images.length){
+        o.detail_images = it.detail_images.slice();
+      }
+      return o;
     });
     return {
       updated_at: data.updated_at || '',
@@ -770,7 +778,7 @@
     var id = 'new-' + Date.now().toString(36);
     var curCat = cats()[0] || '설기·인절미·전통떡';
     data.items.push({
-      id: id, category: curCat, image: '', name: '', unit: '', price: 0,
+      id: id, category: curCat, image: '', detail_images: [], name: '', unit: '', price: 0,
       original_price: null, available: true, note: ''
     });
     markDirty(true);

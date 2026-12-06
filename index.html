@@ -152,6 +152,13 @@
     border-radius:8px;padding:6px 8px;margin-top:auto;
   }
   .actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+  .btn-detail{
+    margin-right:auto;
+    border:1px solid #cfdbd3;background:#fff;color:var(--green-deep);
+    font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:10px;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .btn-detail:active{background:#eef4ef}
   .btn-add{
     border:none;background:var(--green);color:#fff;
     font-size:13.5px;font-weight:700;
@@ -318,6 +325,48 @@
   body.sheet-open .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-14px)}
   body.sheet-open .toast.show{transform:translate(-50%,0)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* 상세 이미지 모달 */
+  body.modal-open{overflow:hidden}
+  .modal{position:fixed;inset:0;z-index:70;display:none}
+  .modal.show{display:block}
+  .modal-bg{position:absolute;inset:0;background:rgba(22,20,16,.55)}
+  .modal-body{
+    position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:var(--cream);
+  }
+  .modal-head{
+    position:sticky;top:0;z-index:3;
+    display:flex;align-items:center;gap:9px;
+    padding:13px 16px;
+    background:rgba(250,247,242,.97);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .modal-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.35}
+  .modal-head .dm-count{font-size:11.5px;color:var(--muted);font-weight:600;flex:0 0 auto}
+  .modal-head .close{
+    margin-left:auto;flex:0 0 auto;
+    border:none;background:#efeade;color:#6b655a;
+    width:32px;height:32px;border-radius:50%;font-size:15px;line-height:1;
+  }
+  .modal-imgs{padding:12px 12px 8px;max-width:720px;margin:0 auto;display:grid;gap:10px}
+  .modal-imgs img{
+    width:100%;height:auto;display:block;border-radius:12px;
+    background:#fff;border:1px solid var(--line);
+  }
+  .modal-foot{
+    position:sticky;bottom:0;z-index:3;
+    display:flex;align-items:center;gap:12px;
+    max-width:720px;margin:0 auto;
+    padding:11px 12px calc(11px + env(safe-area-inset-bottom));
+    background:rgba(250,247,242,.97);
+    backdrop-filter:saturate(140%) blur(8px);
+    border-top:1px solid var(--line);
+  }
+  .modal-foot .dm-price{font-size:17px;font-weight:800;color:var(--green);letter-spacing:-.3px}
+  .modal-foot .dm-price small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .modal-foot .btn-add{margin-left:auto;padding:11px 18px}
 </style>
 </head>
 <body>
@@ -423,6 +472,22 @@
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+  <div class="modal-bg" id="dmBg"></div>
+  <div class="modal-body" id="dmBody">
+    <div class="modal-head">
+      <h2 id="dmTitle">상세 이미지</h2>
+      <span class="dm-count" id="dmCount"></span>
+      <button class="close" id="dmClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-imgs" id="dmImgs"></div>
+    <div class="modal-foot">
+      <div class="dm-price"><span id="dmPrice">0원</span><small id="dmUnit"></small></div>
+      <button class="btn-add" id="dmAdd" type="button">+ 담기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -548,6 +613,9 @@
     h += '</div></div>';
     if(it.note) h += '<div class="note">' + esc(it.note) + '</div>';
     h += '<div class="actions">';
+    if(it.detail_images && it.detail_images.length){
+      h += '<button class="btn-detail" type="button" data-act="detail">📄 상세 보기 (' + it.detail_images.length + '장)</button>';
+    }
     if(q > 0){
       h += '<div class="stepper">'
         +  '<button type="button" data-act="dec" aria-label="' + esc(it.name) + ' 수량 줄이기">−</button>'
@@ -682,6 +750,7 @@
     var it = findItem(id);
     if(!it) return;
     var cur = cart[id] || 0;
+    if(act === 'detail'){ openDetail(id); return; }
     if(act === 'add' || act === 'inc') setQty(id, cur + 1);
     else if(act === 'dec') setQty(id, cur - 1);
     else if(act === 'rm') setQty(id, 0);
@@ -803,6 +872,44 @@
     else toast('복사에 실패했습니다. 주문서를 길게 눌러 직접 복사해 주세요');
   }
 
+  /* ---------- 상세 이미지 모달 ---------- */
+  var detailId = null;
+
+  function openDetail(id){
+    var it = findItem(id);
+    if(!it || !it.detail_images || !it.detail_images.length) return;
+    detailId = id;
+    $('dmTitle').textContent = it.name;
+    $('dmCount').textContent = it.detail_images.length + '장';
+    $('dmImgs').innerHTML = it.detail_images.map(function(src, i){
+      return '<img src="' + esc(src) + '" alt="' + esc(it.name) + ' 상세 이미지 ' + (i+1) + '" loading="lazy" decoding="async">';
+    }).join('');
+    $('dmPrice').textContent = won(it.price) + '원';
+    $('dmUnit').textContent = it.unit || '';
+    $('dmBody').scrollTop = 0;
+    $('detailModal').classList.add('show');
+    $('detailModal').setAttribute('aria-hidden','false');
+    document.body.classList.add('modal-open');
+  }
+  function closeDetail(){
+    $('detailModal').classList.remove('show');
+    $('detailModal').setAttribute('aria-hidden','true');
+    document.body.classList.remove('modal-open');
+    detailId = null;
+  }
+
+  $('dmClose').addEventListener('click', closeDetail);
+  $('dmBg').addEventListener('click', closeDetail);
+  $('dmAdd').addEventListener('click', function(){
+    var id = detailId;
+    if(!id) return;
+    var it = findItem(id);
+    if(!it) return;
+    setQty(id, (cart[id] || 0) + 1);
+    closeDetail();
+    toast(it.name + ' 담았습니다');
+  });
+
   /* ---------- events ---------- */
   $('tabs').addEventListener('click', function(e){
     var b = e.target.closest('.tab');
@@ -828,7 +935,9 @@
   $('sheetClose').addEventListener('click', closeSheet);
   $('backdrop').addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && $('sheet').classList.contains('show')) closeSheet();
+    if(e.key !== 'Escape') return;
+    if($('detailModal').classList.contains('show')){ closeDetail(); return; }
+    if($('sheet').classList.contains('show')) closeSheet();
   });
 
   $('btnSms').addEventListener('click', sendSms);
