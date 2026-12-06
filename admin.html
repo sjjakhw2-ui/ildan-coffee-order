@@ -400,6 +400,8 @@
     var done = function(){
       toast('복사되었습니다! 비서에게 보내주시면 menu.json에 반영됩니다');
       markDirty(false);
+      $('stateMsg').innerHTML = '복사했습니다 — GitHub에 반영하기 전입니다';
+      $('stateMsg').classList.add('dirty');
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done).catch(function(){ legacy(text, done); });
@@ -428,6 +430,8 @@
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
     toast('menu.json 파일을 내려받았습니다');
     markDirty(false);
+    $('stateMsg').innerHTML = '내려받았습니다 — GitHub에 반영하기 전입니다';
+    $('stateMsg').classList.add('dirty');
   });
 
   load();

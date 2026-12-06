@@ -295,6 +295,8 @@
     box-shadow:0 8px 24px rgba(0,0,0,.22);
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
+  body.sheet-open .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-14px)}
+  body.sheet-open .toast.show{transform:translate(-50%,0)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -701,7 +703,8 @@
     Object.keys(cart).forEach(function(id){
       var q = cart[id], it = findItem(id);
       if(!it || q <= 0) return;
-      L.push('· ' + it.name + (it.unit ? ' (' + it.unit + ')' : '') + ' ' + q + '개 = ' + won(it.price * q) + '원');
+      var unitTxt = (it.unit && it.unit !== '1개') ? ' (' + it.unit + ')' : '';
+      L.push('· ' + it.name + unitTxt + ' ' + q + '개 = ' + won(it.price * q) + '원');
     });
     L.push('');
     L.push('상품 합계: ' + won(sub) + '원');
