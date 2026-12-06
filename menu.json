@@ -211,7 +211,7 @@
     {
       "id": "binggo-melon",
       "category": "찹쌀떡·빙고",
-      "image": "",
+      "image": "images/binggo-melon.jpg",
       "name": "찹쌀빙고 메론 앤 바나나",
       "unit": "2종 8봉입",
       "price": 9400,
@@ -222,7 +222,7 @@
     {
       "id": "binggo-black-sesame",
       "category": "찹쌀떡·빙고",
-      "image": "",
+      "image": "images/binggo-black-sesame.jpg",
       "name": "크림찹쌀빙고 흑임자 앤 콩고물",
       "unit": "2종 8봉입",
       "price": 9400,
@@ -244,7 +244,7 @@
     {
       "id": "farm-gamja-bbang",
       "category": "간식·기타",
-      "image": "",
+      "image": "images/farm-gamja-bbang.jpg",
       "name": "농장 감자빵",
       "unit": "100g × 8개입 · 총 800g",
       "price": 20000,
@@ -266,13 +266,17 @@
     {
       "id": "ice-matbam",
       "category": "간식·기타",
-      "image": "",
+      "image": "images/ice-matbam.jpg",
       "name": "아이스 맛밤",
       "unit": "1개",
       "price": 1600,
       "original_price": 2800,
       "available": true,
-      "note": "살짝 해동해 드세요"
+      "note": "살짝 해동해 드세요",
+      "detail_images": [
+        "images/ice-matbam.jpg",
+        "images/ice-matbam-detail.jpg"
+      ]
     },
     {
       "id": "stand-silver",
