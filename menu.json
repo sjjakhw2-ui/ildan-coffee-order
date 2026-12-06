@@ -24,7 +24,7 @@
     {
       "id": "milk-seolgi",
       "category": "설기·인절미·전통떡",
-      "image": "",
+      "image": "images/milk-seolgi.jpg",
       "name": "진짜 우유설기",
       "unit": "8봉입",
       "price": 6000,
@@ -57,7 +57,7 @@
     {
       "id": "mosit-ojengi",
       "category": "설기·인절미·전통떡",
-      "image": "",
+      "image": "images/mosit-ojengi.jpg",
       "name": "모싯잎 오쟁이떡",
       "unit": "10봉입",
       "price": 8900,
