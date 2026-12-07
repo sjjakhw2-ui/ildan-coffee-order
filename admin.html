@@ -36,6 +36,36 @@
   .hint-box li{margin:2px 0}
   .hint-box code{background:#f3f0e8;border-radius:4px;padding:1px 4px;font-size:11.5px}
 
+  /* 📈 방문·주문 통계 */
+  .stats{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:13px 14px;margin-bottom:14px;
+  }
+  .stats-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:11px}
+  .stats-head .t{min-width:0;flex:1}
+  .stats-head b{display:block;font-size:13.5px;font-weight:800;color:var(--green-deep);letter-spacing:-.2px}
+  .stats-head span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .stats-head .mini{flex:0 0 auto}
+  .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat{
+    background:#f7f4ec;border:1px solid #eae2d2;border-radius:11px;
+    padding:9px 10px 10px;text-align:center;
+  }
+  .stat .k{display:block;font-size:11px;font-weight:700;color:#7a7365;letter-spacing:-.1px}
+  .stat .v{display:block;margin-top:2px;line-height:1.1}
+  .stat .v b{font-size:23px;font-weight:800;color:var(--green-deep);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .stat .v i{font-size:11.5px;font-style:normal;color:var(--muted);font-weight:700;margin-left:2px}
+  .stat.today{background:linear-gradient(160deg,var(--green),var(--green-deep));border-color:var(--green)}
+  .stat.today .k{color:#c9dccf}
+  .stat.today .v b{color:#fff}
+  .stat.today .v i{color:#d6e4da}
+  .stats-msg{margin:9px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+  .stats-msg.err{color:#b4553f}
+  .stats-foot{margin:7px 0 0;font-size:11px;color:#9a9384;line-height:1.5}
+  @media(min-width:560px){
+    .stats-grid{grid-template-columns:repeat(4,1fr)}
+  }
+
   /* 🚚 배송비 설정 */
   .ship{
     background:#fff;border:1px solid var(--line);border-radius:14px;
@@ -247,6 +277,36 @@
 </header>
 
 <div class="wrap">
+
+  <section class="stats" id="statsBox" aria-labelledby="statsTitle">
+    <div class="stats-head">
+      <div class="t">
+        <b id="statsTitle">📈 방문 · 주문 통계</b>
+        <span>주문 페이지에 들어온 횟수와, 주문 버튼(문자·복사)을 누른 횟수입니다.</span>
+      </div>
+      <button class="mini" id="statsRefresh" type="button">↻ 새로고침</button>
+    </div>
+    <div class="stats-grid" id="statsNums" hidden>
+      <div class="stat today">
+        <span class="k">오늘 방문</span>
+        <span class="v"><b id="statTodayVisits">0</b><i>회</i></span>
+      </div>
+      <div class="stat today">
+        <span class="k">오늘 주문 클릭</span>
+        <span class="v"><b id="statTodayOrders">0</b><i>회</i></span>
+      </div>
+      <div class="stat">
+        <span class="k">누적 방문</span>
+        <span class="v"><b id="statTotalVisits">0</b><i>회</i></span>
+      </div>
+      <div class="stat">
+        <span class="k">누적 주문 클릭</span>
+        <span class="v"><b id="statTotalOrders">0</b><i>회</i></span>
+      </div>
+    </div>
+    <p class="stats-msg" id="statsMsg">불러오는 중…</p>
+    <p class="stats-foot" id="statsFoot" hidden></p>
+  </section>
 
   <details class="gh" id="ghBox">
     <summary>
@@ -1050,8 +1110,81 @@
     }).then(function(){ return true; });
   }
 
+  /* ---------- 📈 방문·주문 통계 ---------- */
+  var STATS_API = 'https://script.google.com/macros/s/AKfycbwcUNwjFFt05d6IU5pJd5u0hcru3q6tunRcqVwmMZBlonXFAbOJWx2y-_gtJJNeoy1cgw/exec';
+  var statsLoading = false;
+
+  function statsMsg(text, kind){
+    var el = $('statsMsg');
+    el.hidden = false;
+    el.textContent = text;
+    el.className = 'stats-msg' + (kind ? ' ' + kind : '');
+  }
+  function statsNum(id, n){
+    $(id).textContent = Number(n || 0).toLocaleString('ko-KR');
+  }
+
+  function loadStats(){
+    if(statsLoading) return;
+    statsLoading = true;
+    $('statsRefresh').disabled = true;
+    statsMsg('불러오는 중…');
+
+    var cb = 'ildanStatsCb_' + Date.now();
+    var done = false;
+    var script = null;
+    var timer = setTimeout(function(){
+      if(done) return;
+      done = true; cleanup(); finish();
+      statsMsg('통계 서버 응답이 없습니다. 잠시 뒤 [새로고침]을 눌러 주세요.', 'err');
+    }, 15000);
+
+    function cleanup(){
+      clearTimeout(timer);
+      try{ delete window[cb]; }catch(e){ window[cb] = null; }
+      if(script && script.parentNode) script.parentNode.removeChild(script);
+    }
+    function finish(){
+      statsLoading = false;
+      $('statsRefresh').disabled = false;
+    }
+
+    window[cb] = function(res){
+      if(done) return;
+      done = true; cleanup(); finish();
+      if(!res || res.ok === false){
+        statsMsg((res && res.error) ? '통계 서버 오류: ' + res.error
+          : '통계를 불러오지 못했습니다. 잠시 뒤 [새로고침]을 눌러 주세요.', 'err');
+        return;
+      }
+      statsNum('statTodayVisits', res.todayVisits);
+      statsNum('statTodayOrders', res.todayOrders);
+      statsNum('statTotalVisits', res.totalVisits);
+      statsNum('statTotalOrders', res.totalOrders);
+      $('statsNums').hidden = false;
+      var el = $('statsMsg');
+      el.textContent = '';
+      el.hidden = true;
+      var foot = $('statsFoot');
+      foot.hidden = false;
+      foot.textContent = '기준일 ' + (res.todayDate || '-') + ' · 최근 갱신 ' + (res.serverTime || '-')
+        + ' (한국 시간) · 관리자 페이지 방문은 통계에서 빠집니다.';
+    };
+
+    script = document.createElement('script');
+    script.src = STATS_API + '?type=stats&callback=' + cb + '&t=' + Date.now();
+    script.onerror = function(){
+      if(done) return;
+      done = true; cleanup(); finish();
+      statsMsg('통계를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 [새로고침]을 눌러 주세요.', 'err');
+    };
+    document.body.appendChild(script);
+  }
+  $('statsRefresh').addEventListener('click', loadStats);
+
   /* ---------- init ---------- */
   fillSettingsUI();
+  loadStats();
   load();
 })();
 </script>

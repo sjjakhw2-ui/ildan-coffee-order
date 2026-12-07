@@ -12,6 +12,10 @@
   gtag('js', new Date());
   gtag('config', 'G-2KCKG0YPR8');
 </script>
+<!-- 방문·주문 클릭 집계 (Google Apps Script + Google Sheets, 무료) -->
+<script>
+  window.ILDAN_STATS_API = 'https://script.google.com/macros/s/AKfycbwcUNwjFFt05d6IU5pJd5u0hcru3q6tunRcqVwmMZBlonXFAbOJWx2y-_gtJJNeoy1cgw/exec';
+</script>
 <title>일단, 커피 떡이염 · 택배 주문</title>
 <meta name="description" content="양주 무인카페 일단, 커피의 떡·간식 택배 주문. 5만 원 이상 무료배송, 문자로 간편하게 주문 요청하세요.">
 <style>
@@ -588,6 +592,36 @@
     if(g && touch().qty === 0) g.textContent = freeLine();
   }
 
+  /* ---------- 방문·주문 집계 (관리자 페이지 통계) ----------
+     실패해도 주문 화면에는 아무 영향이 없도록 조용히 넘어간다. */
+  function statsPing(type){
+    try{
+      var base = window.ILDAN_STATS_API;
+      if(!base) return;
+      var url = base + '?type=' + type + '&t=' + Date.now();
+      if(!window.fetch) return;
+      fetch(url, {mode:'no-cors', cache:'no-store', keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  /* 방문: 브라우저 탭(세션)당 1회만 센다 */
+  function trackVisit(){
+    try{
+      if(sessionStorage.getItem('ildan_visit_sent')) return;
+      sessionStorage.setItem('ildan_visit_sent', '1');
+    }catch(e){}
+    statsPing('visit');
+  }
+  /* 주문 클릭: 한 세션에서 문자/복사 어느 쪽을 눌러도 1회만 센다 */
+  function trackOrder(){
+    var first = true;
+    try{
+      if(sessionStorage.getItem('ildan_order_sent')) first = false;
+      sessionStorage.setItem('ildan_order_sent', '1');
+    }catch(e){}
+    if(first) statsPing('order');
+    try{ gtag('event', 'order_click', {page_location: location.href}); }catch(e){}
+  }
+
   /* ---------- cart storage ---------- */
   function loadCart(){
     try{
@@ -935,6 +969,7 @@
   function sendSms(){
     if(touch().qty === 0){ toast('장바구니에 메뉴를 담아 주세요'); return; }
     if(!validate()) return;
+    trackOrder();
     var body = encodeURIComponent(buildOrderText());
     window.location.href = 'sms:' + STORE_PHONE + '?body=' + body;
   }
@@ -942,6 +977,7 @@
   function copyOrder(){
     if(touch().qty === 0){ toast('장바구니에 메뉴를 담아 주세요'); return; }
     if(!validate()) return;
+    trackOrder();
     var text = buildOrderText();
     var done = function(){
       toast('복사되었습니다! 카카오톡이나 문자로 붙여넣어 보내주세요');
@@ -1047,6 +1083,7 @@
   });
 
   /* ---------- init ---------- */
+  trackVisit();
   loadCart();
   loadMenu();
 })();
