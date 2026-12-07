@@ -215,6 +215,7 @@
 
   .row-foot{display:flex;gap:8px;margin-top:8px;align-items:center}
   .row-foot .note-in{flex:1}
+  .row-foot .badge-in{flex:0 0 96px;width:96px;text-transform:uppercase}
   .price-flag{font-size:11px;color:#b4553f;font-weight:700;margin-top:4px;display:none}
   .price-flag.show{display:block}
 
@@ -736,6 +737,7 @@
     h += '<div class="price-flag' + (warn ? ' show' : '') + '">소비자가가 판매가보다 낮습니다. 숫자를 확인해 주세요.</div>';
 
     h += '<div class="row-foot">';
+    h +=   '<input class="badge-in" type="text" data-f="badge" value="' + esc(it.badge||'') + '" placeholder="배지 (NEW)" title="메뉴 사진 위에 표시됩니다. 비우면 표시 안 함">';
     h +=   '<input class="note-in" type="text" data-f="note" value="' + esc(it.note||'') + '" placeholder="짧은 안내 (예: 실온 해동 후 드세요)">';
     h += '</div>';
 
@@ -792,6 +794,9 @@
       };
       if(it.detail_images && it.detail_images.length){
         o.detail_images = it.detail_images.slice();
+      }
+      if(it.badge && String(it.badge).trim()){
+        o.badge = String(it.badge).trim();
       }
       return o;
     });
@@ -947,7 +952,7 @@
     var curCat = cats()[0] || '설기·인절미·전통떡';
     data.items.push({
       id: id, category: curCat, image: '', detail_images: [], name: '', unit: '', price: 0,
-      original_price: null, available: true, note: ''
+      original_price: null, available: true, note: '', badge: ''
     });
     markDirty(true);
     render();

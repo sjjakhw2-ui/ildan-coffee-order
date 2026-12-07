@@ -1,11 +1,23 @@
 {
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "shipping": {
     "free_threshold": 30000,
     "fee": 3000,
     "notice": "3만 원 이상 무료배송 · 미만 시 배송비 3,000원"
   },
   "items": [
+    {
+      "id": "choryecheong-yakgwa",
+      "category": "약과·한과",
+      "image": "images/choryecheong-yakgwa.jpg",
+      "name": "초례청약과",
+      "unit": "10개입",
+      "price": 6400,
+      "original_price": null,
+      "available": true,
+      "note": "실온 보관 · 따뜻한 차와 잘 어울립니다",
+      "badge": "NEW"
+    },
     {
       "id": "injeolmi-kong",
       "category": "설기·인절미·전통떡",

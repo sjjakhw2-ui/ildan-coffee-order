@@ -189,6 +189,15 @@
     position:relative;z-index:1;display:block;width:100%;height:100%;
     object-fit:cover;background:#f0ece4;
   }
+  /* 메뉴 사진 위 새 메뉴 표시 (menu.json의 badge 값) */
+  .badge-new{
+    position:absolute;z-index:2;top:5px;left:5px;
+    background:var(--accent);color:#fff;
+    font-size:9.5px;font-weight:800;letter-spacing:.08em;line-height:1.4;
+    padding:2px 6px;border-radius:7px;
+    text-transform:uppercase;
+    box-shadow:0 2px 6px rgba(44,42,38,.22);
+  }
   .card-body{min-width:0}
   @media(min-width:640px){.card-main{grid-template-columns:98px 1fr}.thumb{width:98px;height:98px}}
   .card .cat{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.02em}
@@ -717,6 +726,9 @@
     var h = '<article class="card' + (q > 0 ? ' in-cart' : '') + '" data-id="' + esc(it.id) + '">';
     h += '<div class="card-main">';
     h += '<div class="thumb"><div class="ph" aria-hidden="true">사진 준비중</div>';
+    if(it.badge){
+      h += '<span class="badge-new">' + esc(it.badge) + '</span>';
+    }
     if(it.image){
       h += '<img src="' + esc(imgUrl(it.image)) + '" alt="' + esc(it.name) + '" loading="lazy" decoding="async"'
         +  ' width="180" height="180" onerror="this.remove()">';
