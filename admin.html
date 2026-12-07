@@ -215,7 +215,6 @@
 
   .row-foot{display:flex;gap:8px;margin-top:8px;align-items:center}
   .row-foot .note-in{flex:1}
-  .row-foot .badge-in{flex:0 0 96px;width:96px;text-transform:uppercase}
   .price-flag{font-size:11px;color:#b4553f;font-weight:700;margin-top:4px;display:none}
   .price-flag.show{display:block}
 
@@ -728,6 +727,7 @@
     h += '<div class="grid3">';
     h +=   '<div><span class="fl">분류</span><select data-f="category">' + catOptions(it.category) + '</select></div>';
     h +=   '<div><span class="fl">용량 · 단위</span><input type="text" data-f="unit" value="' + esc(it.unit||'') + '" placeholder="예: 8봉입"></div>';
+    h +=   '<div><span class="fl">사진 위 배지 (비우면 없음)</span><input type="text" data-f="badge" value="' + esc(it.badge||'') + '" placeholder="예: NEW" style="text-transform:uppercase"></div>';
     h += '</div>';
 
     h += '<div class="grid2">';
@@ -737,7 +737,6 @@
     h += '<div class="price-flag' + (warn ? ' show' : '') + '">소비자가가 판매가보다 낮습니다. 숫자를 확인해 주세요.</div>';
 
     h += '<div class="row-foot">';
-    h +=   '<input class="badge-in" type="text" data-f="badge" value="' + esc(it.badge||'') + '" placeholder="배지 (NEW)" title="메뉴 사진 위에 표시됩니다. 비우면 표시 안 함">';
     h +=   '<input class="note-in" type="text" data-f="note" value="' + esc(it.note||'') + '" placeholder="짧은 안내 (예: 실온 해동 후 드세요)">';
     h += '</div>';
 
