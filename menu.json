@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "shipping": {
     "free_threshold": 30000,
     "fee": 3000,
@@ -284,6 +284,17 @@
         "images/ice-matbam.jpg",
         "images/ice-matbam-detail.jpg"
       ]
+    },
+    {
+      "id": "simhalmeoni-jjinppang",
+      "category": "간식·기타",
+      "image": "images/simhalmeoni-jjinppang.jpg",
+      "name": "심할머니 안흥찐빵",
+      "unit": "1박스 18개입 · 1.05kg",
+      "price": 12000,
+      "original_price": null,
+      "available": true,
+      "note": "냉동 보관 · 찜기·전자레인지로 데워 드세요"
     },
     {
       "id": "stand-silver",
