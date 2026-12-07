@@ -282,7 +282,7 @@
     <div class="stats-head">
       <div class="t">
         <b id="statsTitle">📈 방문 · 주문 통계</b>
-        <span>주문 페이지에 들어온 횟수와, 주문 버튼(문자·복사)을 누른 횟수입니다.</span>
+        <span>주문 페이지에 들어온 횟수와, 주문 버튼(문자·복사)을 누른 횟수입니다. 오른쪽 두 칸은 이번 달 누적입니다.</span>
       </div>
       <button class="mini" id="statsRefresh" type="button">↻ 새로고침</button>
     </div>
@@ -296,12 +296,12 @@
         <span class="v"><b id="statTodayOrders">0</b><i>회</i></span>
       </div>
       <div class="stat">
-        <span class="k">누적 방문</span>
-        <span class="v"><b id="statTotalVisits">0</b><i>회</i></span>
+        <span class="k" id="statMonthVisitsK">이번 달 방문</span>
+        <span class="v"><b id="statMonthVisits">0</b><i>회</i></span>
       </div>
       <div class="stat">
-        <span class="k">누적 주문 클릭</span>
-        <span class="v"><b id="statTotalOrders">0</b><i>회</i></span>
+        <span class="k" id="statMonthOrdersK">이번 달 주문 클릭</span>
+        <span class="v"><b id="statMonthOrders">0</b><i>회</i></span>
       </div>
     </div>
     <p class="stats-msg" id="statsMsg">불러오는 중…</p>
@@ -1159,8 +1159,11 @@
       }
       statsNum('statTodayVisits', res.todayVisits);
       statsNum('statTodayOrders', res.todayOrders);
-      statsNum('statTotalVisits', res.totalVisits);
-      statsNum('statTotalOrders', res.totalOrders);
+      statsNum('statMonthVisits', res.monthVisits);
+      statsNum('statMonthOrders', res.monthOrders);
+      var mLabel = res.monthNum ? (Number(res.monthNum) + '월 누적') : '이번 달';
+      $('statMonthVisitsK').textContent = mLabel + ' 방문';
+      $('statMonthOrdersK').textContent = mLabel + ' 주문';
       $('statsNums').hidden = false;
       var el = $('statsMsg');
       el.textContent = '';
