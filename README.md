@@ -42,6 +42,19 @@ GitHub Pages로 무료 배포되며, 서버나 결제 모듈 없이 동작합니
    카드 아래 **안내 문구 미리보기**와 맨 아래 `menu.json 미리보기`에 반영됩니다.
 4. `[💾 사이트에 바로 저장하기]`를 누르면 주문 페이지 상단 배지와 장바구니 배송비 계산이 새 값으로 바뀝니다.
 
+## 방문 · 주문 통계 (admin.html 맨 위 📈 방문 · 주문 통계)
+
+관리자 페이지 맨 위에 **오늘 방문 / 오늘 주문 클릭 / 누적 방문 / 누적 주문 클릭** 숫자가 뜹니다. 서버 비용은 0원입니다.
+
+- 집계: `index.html`이 열릴 때 Google Apps Script 웹 앱에 `?type=visit`을 한 번 보내고(같은 탭에서는 1회만), 주문 버튼(문자·복사)을 누르면 `?type=order`를 보냅니다(같은 탭에서 1회만).
+- 저장: Google Sheets **일단커피 떡 주문 통계**의 `일별` 시트에 `날짜 / 방문 / 주문 클릭`으로 하루 한 줄씩 쌓입니다.
+  https://docs.google.com/spreadsheets/d/10sZOJ0IpzcB1c-2XzfQjns5_g65NaM48yVgGad1cFAI/edit
+- 표시: `admin.html`이 같은 웹 앱에서 `?type=stats`를 JSONP로 읽어 카드에 보여줍니다. `[↻ 새로고침]`으로 즉시 갱신.
+- 관리자 페이지 방문은 집계에서 빠집니다. 같은 사람이 창을 새로 열면 다시 세어질 수 있어 '회'로 표시합니다.
+- 웹 앱 주소(두 파일에 들어 있음): `https://script.google.com/macros/s/AKfycbwcUNwjFFt05d6IU5pJd5u0hcru3q6tunRcqVwmMZBlonXFAbOJWx2y-_gtJJNeoy1cgw/exec`
+  스크립트: https://script.google.com/home/projects/1AcUWPLvZneWqKKeioODk_YCoexb57nW2wOllx4xqCUXxtsksqaPikJva/edit
+  (코드를 고치면 **배포 → 배포 관리 → 수정 → 새 버전**으로 올려야 라이브에 반영됩니다.)
+
 ## 메뉴 고치는 방법 (둘 중 편한 쪽)
 
 **1) 편집기에서 클릭으로**
