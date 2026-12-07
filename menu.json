@@ -13,7 +13,7 @@
       "name": "초례청약과",
       "unit": "10개입",
       "price": 6400,
-      "original_price": null,
+      "original_price": 8000,
       "available": true,
       "note": "실온 보관 · 따뜻한 차와 잘 어울립니다",
       "badge": "NEW"
@@ -304,9 +304,31 @@
       "name": "심할머니 안흥찐빵",
       "unit": "1박스 18개입 · 1.05kg",
       "price": 12000,
-      "original_price": null,
+      "original_price": 15900,
       "available": true,
       "note": "냉동 보관 · 찜기·전자레인지로 데워 드세요"
+    },
+    {
+      "id": "sweet-potato-chips",
+      "category": "간식·기타",
+      "image": "images/sweet-potato-chips.jpg",
+      "name": "황금고구마칩",
+      "unit": "1봉",
+      "price": 3900,
+      "original_price": 4900,
+      "available": true,
+      "note": "실온 보관 · 커피와 잘 어울립니다"
+    },
+    {
+      "id": "black-sugar-kkwabaegi",
+      "category": "간식·기타",
+      "image": "images/black-sugar-kkwabaegi.jpg",
+      "name": "흑당꽈배기",
+      "unit": "1봉",
+      "price": 3900,
+      "original_price": 4900,
+      "available": true,
+      "note": "실온 보관 · 낱개 포장으로 간편하게"
     },
     {
       "id": "stand-silver",
