@@ -17,7 +17,7 @@
   window.ILDAN_STATS_API = 'https://script.google.com/macros/s/AKfycbwcUNwjFFt05d6IU5pJd5u0hcru3q6tunRcqVwmMZBlonXFAbOJWx2y-_gtJJNeoy1cgw/exec';
 </script>
 <title>일단, 커피 떡이염 · 택배 주문</title>
-<meta name="description" content="양주 무인카페 일단, 커피의 떡·간식 택배 주문. 3만 원 이상 무료배송, 문자로 간편하게 주문 요청하세요.">
+<meta name="description" content="양주 무인카페 일단, 커피의 떡·간식 택배 주문. 3만 원 이상 무료배송 + 2027 디지털 플래너 증정, 문자로 간편하게 주문 요청하세요.">
 <style>
   :root{
     --green:#1f4e3d;
@@ -104,7 +104,19 @@
     padding:8px 12px;border-radius:18px;
     line-height:1.45;
     text-wrap:pretty;
+    word-break:keep-all;
   }
+  /* 배지 안의 '미만 시 배송비' 줄: 좁은 화면에서는 아래 줄로, 넓은 화면에서는 한 줄로 */
+  .ship-badge .sb-sub{
+    display:block;margin-top:3px;
+    font-size:11.5px;font-weight:500;color:#c9dccf;
+  }
+  @media(min-width:560px){
+    .ship-badge .sb-sub{display:inline;margin:0 0 0 7px;font-size:12px}
+    .ship-badge .sb-sub::before{content:"· ";color:#a8c3b0}
+  }
+  .ship-badge .sb-gift{color:#ffe6b8;font-weight:800;display:inline-block}
+  [hidden]{display:none!important}
 
   /* 좁은 화면: 캐릭터 자리를 확보하면서 배너가 너무 길어지지 않게 살짝 조인다 */
   @media(max-width:430px){
@@ -335,6 +347,7 @@
   }
   .sum-row .free{color:#2f6b52;font-weight:700}
   .sum-row .fee{color:var(--accent);font-weight:700}
+  .sum-note{font-size:11.5px;line-height:1.55;color:var(--muted);padding:1px 0 0 1px}
 
   .form{margin-top:16px}
   .form h3{font-size:14px;margin:0 0 10px;font-weight:800;letter-spacing:-.2px}
@@ -445,7 +458,7 @@
         <div><span class="k">매장</span><span>경기도 양주시 삼숭로58번길 66 102호</span></div>
         <div><span class="k">문의</span><span><a href="tel:01077512517">010-7751-2517</a></span></div>
       </div>
-      <div class="ship-badge" id="shipBadge">🚚 5만 원 이상 무료배송&nbsp;· 미만 시 배송비 3,000원</div>
+      <div class="ship-badge" id="shipBadge">🚚 3만 원 이상 무료배송 <span class="sb-gift">+ 2027 디지털 플래너 무료</span><span class="sb-sub">미만 시 배송비 3,000원</span></div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <img src="images/owner-mascot.png?v=20261206g" alt="" width="440" height="443" decoding="async">
@@ -468,6 +481,7 @@
 <footer class="site">
   일단, 커피 · 경기도 양주시 삼숭로58번길 66 102호 · 010-7751-2517<br>
   표시 가격은 매장 방문 할인가이며, 택배 주문도 같은 가격으로 보내드립니다.<br>
+  <span id="footPlanner">3만 원 이상 주문하시면 2027 디지털 플래너를 확인 문자와 함께 보내드립니다.<br></span>
   주문 요청 후 확인 문자를 받으신 뒤 입금해 주시면 순차적으로 발송합니다.
 </footer>
 
@@ -493,7 +507,7 @@
   <div class="sheet-body">
     <div class="gauge-box" id="gaugeBox">
       <div class="gauge-top">
-        <span id="gaugeMsg">5만 원 이상 무료배송</span>
+        <span id="gaugeMsg">3만 원 이상 무료배송 + 2027 디지털 플래너 무료</span>
         <span class="rest" id="gaugeNum"></span>
       </div>
       <div class="gauge"><i id="gaugeFill"></i></div>
@@ -504,6 +518,8 @@
     <div class="sum">
       <div class="sum-row"><span>상품 합계</span><span id="sumItems">0원</span></div>
       <div class="sum-row"><span>배송비</span><span id="sumShip" class="fee">0원</span></div>
+      <div class="sum-row" id="sumPlannerRow" hidden><span>🎁 2027 디지털 플래너</span><span class="free">무료 증정</span></div>
+      <div class="sum-note" id="sumPlannerNote" hidden>확인 문자로 플래너 받으실 링크를 함께 보내드립니다.</div>
       <div class="sum-row total"><span>총 예상 금액</span><span id="sumTotal">0원</span></div>
     </div>
 
@@ -565,8 +581,13 @@
   'use strict';
 
   var STORE_PHONE = '01077512517';
-  var FREE_THRESHOLD = 50000;
+  var FREE_THRESHOLD = 30000;   // menu.json 의 shipping.free_threshold 로 다시 덮어쓴다
   var SHIPPING_FEE = 3000;
+  /* 2027 디지털 플래너 증정 — 무료배송과 같은 금액 기준에서 함께 드린다.
+     증정을 끝낼 때는 PLANNER_ENABLED 를 false 로 바꾸면 배지·게이지·주문서 문구가 원래대로 돌아간다. */
+  var PLANNER_ENABLED = true;
+  var PLANNER_NAME = '2027 디지털 플래너';
+  var PLANNER_SHORT = '27년 플래너';
   var STORAGE_KEY = 'ildan_cart_v1';
   var CAT_ALL = '전체';
 
@@ -588,17 +609,36 @@
     if(free <= 0) return '전 상품 무료배송';
     return wonShort(free) + ' 이상 무료배송';
   }
-  function shippingText(){
+  /* 상단 배지 — '3만 원 이상 무료배송 + 2027 디지털 플래너 무료 · 미만 시 배송비 3,000원' */
+  function shippingBadgeHTML(){
     var free = Math.max(0, Number(FREE_THRESHOLD)||0);
     var fee = Math.max(0, Number(SHIPPING_FEE)||0);
-    if(free <= 0 || fee <= 0) return '무료배송';
-    return wonShort(free) + ' 이상 무료배송\u00a0· 미만 시 배송비 ' + won(fee) + '원';
+    var gift = PLANNER_ENABLED ? ' <span class="sb-gift">+ ' + PLANNER_NAME + ' 무료</span>' : '';
+    if(free <= 0 || fee <= 0){
+      return '🚚 무료배송' + gift;
+    }
+    var main = '🚚 ' + wonShort(free) + ' 이상 무료배송' + gift;
+    return main + '<span class="sb-sub">미만 시 배송비 ' + won(fee) + '원</span>';
+  }
+  /* 장바구니가 비었을 때 게이지에 보여줄 조건 한 줄 */
+  function benefitLine(){
+    var free = Math.max(0, Number(FREE_THRESHOLD)||0);
+    var gift = PLANNER_ENABLED ? ' + ' + PLANNER_NAME + ' 무료' : '';
+    if(free <= 0) return '전 상품 무료배송' + gift;
+    return wonShort(free) + ' 이상 무료배송' + gift;
+  }
+  /* 3만 원(무료배송 기준) 이상이면 플래너 증정 대상 */
+  function plannerFree(sub){
+    var free = Math.max(0, Number(FREE_THRESHOLD)||0);
+    return PLANNER_ENABLED && free > 0 && sub >= free;
   }
   function applyShippingCopy(){
     var badge = $('shipBadge');
-    if(badge) badge.textContent = '🚚 ' + shippingText();
+    if(badge) badge.innerHTML = shippingBadgeHTML();
     var g = $('gaugeMsg');
-    if(g && touch().qty === 0) g.textContent = freeLine();
+    if(g && touch().qty === 0) g.textContent = benefitLine();
+    var fp = $('footPlanner');
+    if(fp) fp.hidden = !PLANNER_ENABLED;
   }
 
   /* ---------- 방문·주문 집계 (관리자 페이지 통계) ----------
@@ -817,16 +857,16 @@
     $('gaugeFill').style.width = pct + '%';
     $('gaugeBox').classList.toggle('done', freeT <= 0 || sub >= freeT);
     if(freeT <= 0){
-      $('gaugeMsg').textContent = '전 상품 무료배송';
+      $('gaugeMsg').textContent = benefitLine();
       $('gaugeNum').textContent = '';
     }else if(t.qty === 0){
-      $('gaugeMsg').textContent = freeLine();
+      $('gaugeMsg').textContent = benefitLine();
       $('gaugeNum').textContent = '';
     }else if(sub >= freeT){
-      $('gaugeMsg').textContent = '무료배송 조건 달성! 🎉';
+      $('gaugeMsg').textContent = '🎉 무료배송' + (PLANNER_ENABLED ? ' + ' + PLANNER_NAME + ' 증정' : '') + ' 달성!';
       $('gaugeNum').textContent = '';
     }else{
-      $('gaugeMsg').textContent = won(rest) + '원 더 담으면 무료배송!';
+      $('gaugeMsg').textContent = won(rest) + '원 더 담으면 무료배송' + (PLANNER_ENABLED ? ' + ' + PLANNER_SHORT + ' 무료' : '') + '!';
       $('gaugeNum').textContent = pct + '%';
     }
 
@@ -869,6 +909,12 @@
       $('sumShip').className = 'fee';
     }
     $('sumTotal').textContent = won(total) + '원';
+
+    // 2027 디지털 플래너 증정 표시
+    var gift = plannerFree(sub);
+    var pr = $('sumPlannerRow'), pn = $('sumPlannerNote');
+    if(pr) pr.hidden = !gift;
+    if(pn) pn.hidden = !gift;
 
     var empty = t.qty === 0;
     $('btnSms').disabled = empty;
@@ -947,6 +993,7 @@
     L.push('');
     L.push('상품 합계: ' + won(sub) + '원');
     L.push('배송비: ' + (ship === 0 ? '무료' : won(ship) + '원') + (ship === 0 ? ' (' + freeLine() + ')' : ''));
+    if(plannerFree(sub)) L.push('🎁 ' + PLANNER_NAME + ': 무료 증정 대상 (플래너 링크를 확인 문자로 보내주세요)');
     L.push('총 예상 금액: ' + won(total) + '원');
     L.push('');
     L.push('받는 분: ' + v.name);
