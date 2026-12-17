@@ -113,7 +113,7 @@
     .ship-badge .sb-sub{display:inline;margin:0 0 0 7px;font-size:12px}
     .ship-badge .sb-sub::before{content:"· ";color:#a8c3b0}
   }
-  .ship-badge .sb-gift{color:#ffe6b8;font-weight:800}
+  .ship-badge .sb-gift{color:#ffe6b8;font-weight:800;display:inline-block}
   [hidden]{display:none!important}
 
   /* 좁은 화면: 캐릭터 자리를 확보하면서 배너가 너무 길어지지 않게 살짝 조인다 */
@@ -456,7 +456,7 @@
         <div><span class="k">매장</span><span>경기도 양주시 삼숭로58번길 66 102호</span></div>
         <div><span class="k">문의</span><span><a href="tel:01077512517">010-7751-2517</a></span></div>
       </div>
-      <div class="ship-badge" id="shipBadge">🚚 3만 원 이상 무료배송 + <span class="sb-gift">2027 디지털 플래너 무료</span><span class="sb-sub">미만 시 배송비 3,000원</span></div>
+      <div class="ship-badge" id="shipBadge">🚚 3만 원 이상 무료배송 <span class="sb-gift">+ 2027 디지털 플래너 무료</span><span class="sb-sub">미만 시 배송비 3,000원</span></div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <img src="images/owner-mascot.png?v=20261206g" alt="" width="440" height="443" decoding="async">
@@ -611,11 +611,11 @@
   function shippingBadgeHTML(){
     var free = Math.max(0, Number(FREE_THRESHOLD)||0);
     var fee = Math.max(0, Number(SHIPPING_FEE)||0);
-    var gift = PLANNER_ENABLED ? '<span class="sb-gift">' + PLANNER_NAME + ' 무료</span>' : '';
+    var gift = PLANNER_ENABLED ? ' <span class="sb-gift">+ ' + PLANNER_NAME + ' 무료</span>' : '';
     if(free <= 0 || fee <= 0){
-      return '🚚 무료배송' + (gift ? ' + ' + gift : '');
+      return '🚚 무료배송' + gift;
     }
-    var main = '🚚 ' + wonShort(free) + ' 이상 무료배송' + (gift ? ' + ' + gift : '');
+    var main = '🚚 ' + wonShort(free) + ' 이상 무료배송' + gift;
     return main + '<span class="sb-sub">미만 시 배송비 ' + won(fee) + '원</span>';
   }
   /* 장바구니가 비었을 때 게이지에 보여줄 조건 한 줄 */
